@@ -144,27 +144,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TESTIMONIAL ── */}
-      <section className="max-w-6xl mx-auto px-6 pb-20">
-        <div className="section-eyebrow">Voices</div>
-        <h2 className="section-title">From the workshop</h2>
-        <div className="bg-white rounded-2xl border border-gray-100 p-8 md:p-10 flex flex-col md:flex-row gap-6 items-center mt-8">
-          <img
-            src="/images/students-robot.jpg"
-            alt="Students engaged with robotics project"
-            className="w-24 h-24 rounded-full object-cover flex-shrink-0"
-          />
-          <div>
-            <blockquote className="text-base md:text-lg text-gray-700 leading-relaxed italic mb-4">
-              &ldquo;Before Wonder to Build, I thought engineering was something that happened in other countries. Now I have a portfolio of projects I designed myself, and I can explain every line of code and every wire. That&apos;s the difference — I didn&apos;t just build it. I understand it.&rdquo;
-            </blockquote>
-            <cite className="text-sm font-bold text-brand not-italic">
-              Student, Kurdistan Region — Spark Workshop → MakerCore graduate
-            </cite>
-          </div>
-        </div>
-      </section>
-
       {/* ── THEORY OF CHANGE ── */}
       <section className="bg-white border-t border-gray-100 py-20 px-6">
         <div className="max-w-6xl mx-auto">

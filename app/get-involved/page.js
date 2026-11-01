@@ -53,7 +53,7 @@ export default function GetInvolved() {
         <div id="sponsor">
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">💚 For individual donors</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
-            Your support puts tools in students&apos; hands. A $25 monthly sponsorship covers hardware, curriculum access, and a verifiable digital credential for one student. A one-time gift of any size helps fund scholarships, workshops, and content production. Every dollar is accounted for transparently on our Impact page.
+            Your support puts tools in students&apos; hands. A $25 monthly sponsorship covers hardware, curriculum access, and a verifiable digital credential for one student. A one-time gift of any size helps fund scholarships, workshops, and content production. Once donations open, every dollar will be accounted for transparently on our Impact page.
           </p>
           <p className="text-gray-600 leading-relaxed mb-6">
             If you&apos;re part of the Kurdish diaspora in the US or Europe, your contribution carries a special significance: you&apos;re investing directly in the next generation of creators from your own community.

@@ -78,7 +78,7 @@ export default function Contact() {
             <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">
               <h3 className="text-sm font-bold mb-2">Where we are</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
-                Wonder to Build is a 501(c)(3) nonprofit incorporated in the United States, with operations in the Kurdistan Region of Iraq. Our programs are delivered online and in person.
+                Wonder to Build is a nonprofit incorporated in the United States, with operations in the Kurdistan Region of Iraq. Our 501(c)(3) status is pending IRS approval. Our programs are delivered online and in person.
               </p>
             </div>
           </div>
