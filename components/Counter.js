@@ -1,40 +1,28 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export default function Counter({ target, label, suffix = '' }) {
-  const [count, setCount] = useState(0);
-  const [started, setStarted] = useState(false);
+// Shows the real number immediately; counts up once when scrolled into view.
+export default function Counter({ value }) {
+  const [n, setN] = useState(value);
   const ref = useRef(null);
-
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setStarted(true); },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started) return;
-    const duration = 2000;
-    const steps = 60;
-    const increment = target / steps;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) { current = target; clearInterval(timer); }
-      setCount(Math.round(current));
-    }, duration / steps);
-    return () => clearInterval(timer);
-  }, [started, target]);
-
-  return (
-    <div ref={ref} className="text-center py-6 px-4">
-      <div className="font-mono text-3xl md:text-4xl font-bold text-brand leading-none">
-        {count.toLocaleString()}{suffix}
-      </div>
-      <div className="text-xs font-medium text-gray-400 mt-2 tracking-wide">{label}</div>
-    </div>
-  );
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || value < 2) return;
+    const el = ref.current;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const dur = 1100;
+      const tick = (t) => {
+        const p = Math.min(1, (t - start) / dur);
+        setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      setN(0);
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [value]);
+  return <span ref={ref} className="tabular-nums">{n}</span>;
 }

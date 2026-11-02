@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Lightning, ChalkboardTeacher, Buildings, HandHeart, Briefcase, Handshake } from '@phosphor-icons/react/dist/ssr';
 
 export const metadata = { title: 'Get Involved — Wonder to Build' };
 
@@ -21,7 +22,7 @@ export default function GetInvolved() {
       <section className="max-w-4xl mx-auto px-6 py-16 space-y-16">
         {/* For Students */}
         <div>
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">⚡ For students</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><Lightning size={24} weight="duotone" color="#F59E0B" aria-hidden="true" /></span>For students</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             You&apos;re the reason Wonder to Build exists. Apply to any of our programs — every one begins with free simulation tools, so you don&apos;t need to buy anything to get started. Watch Future Frontiers on YouTube for free tutorials in Kurdish and English. Enter the Annual Innovation Challenge when it opens. Subscribe to a Monthly Maker Kit to build at your own pace.
           </p>
@@ -33,7 +34,7 @@ export default function GetInvolved() {
 
         {/* For Educators */}
         <div>
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">🎓 For educators</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><ChalkboardTeacher size={24} weight="duotone" color="#2E90FA" aria-hidden="true" /></span>For educators</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             You have the power to reach hundreds of students every year. Get certified to teach Wonder to Build curriculum in your own classroom. You&apos;ll receive full lesson plans, project guides, assessment rubrics, and access to our educator community. Or invite us in: request a free Spark Workshop at your school and watch your students light up.
           </p>
@@ -42,7 +43,7 @@ export default function GetInvolved() {
 
         {/* For Schools */}
         <div id="partner">
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">🏫 For schools &amp; ministries of education</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><Buildings size={24} weight="duotone" color="#10A37F" aria-hidden="true" /></span>For schools &amp; ministries of education</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Wonder to Build is designed to complement existing curricula, not replace them. We partner with schools and education ministries to integrate hands-on engineering, IP literacy, and AI ethics into your programs. We offer free Spark Workshops delivered on-site, Educator Certification for your teachers, curriculum integration support, and student credential tracking through Credly and GitHub.
           </p>
@@ -51,7 +52,7 @@ export default function GetInvolved() {
 
         {/* For Donors */}
         <div id="sponsor">
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">💚 For individual donors</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><HandHeart size={24} weight="duotone" color="#EC4899" aria-hidden="true" /></span>For individual donors</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Your support puts tools in students&apos; hands. A $25 monthly sponsorship covers hardware, curriculum access, and a verifiable digital credential for one student. A one-time gift of any size helps fund scholarships, workshops, and content production. Once donations open, every dollar will be accounted for transparently on our Impact page.
           </p>
@@ -63,7 +64,7 @@ export default function GetInvolved() {
 
         {/* For Corporate Sponsors */}
         <div>
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">🏢 For corporate sponsors</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><Briefcase size={24} weight="duotone" color="#7C5CFF" aria-hidden="true" /></span>For corporate sponsors</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             We partner with companies that share our commitment to education, innovation, and access. Sponsorship opportunities include underwriting Maker Kits and student hardware, sponsoring the Annual Innovation Challenge, funding scholarships, and brand visibility across our programs, events, and YouTube content.
           </p>
@@ -73,7 +74,7 @@ export default function GetInvolved() {
         {/* Volunteer & Mentor */}
         <div id="mentor">
           <img src="/images/volunteer-explaining.jpg" alt="Wonder to Build volunteer explaining a robotics project to students at DBIS workshop" className="rounded-2xl w-full h-56 object-cover mb-6" />
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">🤝 Volunteer &amp; mentor</h2>
+          <h2 className="text-2xl font-extrabold mb-4 flex items-center gap-3"><span className="clay flex h-11 w-11 items-center justify-center !rounded-2xl"><Handshake size={24} weight="duotone" color="#FF6B57" aria-hidden="true" /></span>Volunteer &amp; mentor</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             If you&apos;re an engineer, designer, educator, or professional who wants to share your experience, we&apos;re building a mentor network to support our students. Mentors provide guidance during the Innovation Fellowship, review projects for the Annual Challenge, and contribute to curriculum development.
           </p>

@@ -1,3 +1,4 @@
+import { Gift } from '@phosphor-icons/react/dist/ssr';
 export const metadata = { title: 'Kit Shop — Wonder to Build' };
 
 const kits = [
@@ -72,7 +73,7 @@ export default function KitShop() {
       {/* Gift a Kit */}
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="bg-teal-50 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6">
-          <div className="text-4xl">🎁</div>
+          <Gift size={44} weight="duotone" color="#FF6B57" aria-hidden="true" />
           <div>
             <h3 className="text-lg font-bold mb-2">Gift a kit</h3>
             <p className="text-sm text-gray-600 leading-relaxed">

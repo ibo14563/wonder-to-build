@@ -61,6 +61,12 @@ These sections are ready for you to connect when the accounts are set up:
 | **Mailchimp** | Homepage newsletter | Replace the form with Mailchimp embed code |
 | **Typeform** | Contact page | Replace the form with Typeform embed |
 
+## ⚙️ Settings you can change in one place
+
+- `lib/site.js`: the email that waitlist, workshop and contact requests go to (**set before launch**), an optional form service URL, and the 501(c)(3) status wording (currently "pending").
+- `lib/programs.js`: the course catalog. Change a program's `status` from `'soon'` to `'booking'` when it opens.
+- `lib/testimonials.js`: real quotes only, with permission. The testimonial cards appear on the homepage as soon as this list has entries.
+
 ## 📁 Project Structure
 
 ```

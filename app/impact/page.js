@@ -1,15 +1,7 @@
-import Counter from '../../components/Counter';
+import PilotStats from '../../components/PilotStats';
 import Link from 'next/link';
 
 export const metadata = { title: 'Impact — Wonder to Build' };
-
-const stats = [
-  { target: 20, label: 'Students reached' },
-  { target: 1, label: 'School partnered' },
-  { target: 3, label: 'Educators engaged' },
-  { target: 14, label: 'Volunteers' },
-  { target: 1, label: 'Country active' },
-];
 
 const tocStages = [
   { num: '01', title: 'Inputs', items: ['Volunteer educators and engineers', 'Arduino, ESP32, TinyML hardware', 'Curriculum and IP literacy modules', 'School partnerships in Kurdistan', 'Founding team resources'], color: 'border-t-amber-400 bg-amber-50' },
@@ -44,10 +36,8 @@ export default function Impact() {
 
       {/* Counters */}
       <div className="max-w-6xl mx-auto px-6 -mt-6 relative z-20">
-        <p className="text-center text-xs font-bold tracking-widest uppercase text-brand mb-4">Pilot workshop — DBIS, Duhok</p>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 bg-white rounded-2xl shadow-sm border border-gray-100 divide-x divide-gray-100">
-          {stats.map((s) => <Counter key={s.label} target={s.target} label={s.label} />)}
-        </div>
+        <p className="section-eyebrow justify-center">Pilot workshop — DBIS, Duhok</p>
+        <PilotStats />
       </div>
 
       {/* Honest Framing */}

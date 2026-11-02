@@ -1,77 +1,82 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { List, X, ArrowRight } from '@phosphor-icons/react';
+import Logo from './Logo';
 
 const links = [
   { href: '/programs', label: 'Programs' },
   { href: '/impact', label: 'Impact' },
-  { href: '/get-involved', label: 'Get involved' },
-  { href: '/kit-shop', label: 'Kit shop' },
+  { href: '/our-story', label: 'Our Story' },
+  { href: '/get-involved', label: 'Get Involved' },
   { href: '/blog', label: 'Blog' },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 10);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [open]);
+
+  const isActive = (href) => pathname === href || pathname.startsWith(href + '/');
+
   return (
-    <nav className="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-gray-100">
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
-        <Link href="/" className="flex items-center gap-2.5 no-underline">
-          <div className="w-9 h-9 bg-brand rounded-lg flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="2"/>
-              <rect x="9" y="9" width="6" height="6"/>
-              <path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/>
-            </svg>
+    <header className="sticky top-0 z-50 px-3 pt-3 md:px-5">
+      <div className={`mx-auto max-w-6xl rounded-[22px] transition-all duration-300 ${scrolled || open ? 'bg-white/95 shadow-[0_18px_40px_-22px_rgba(11,42,36,.35),inset_0_-2px_0_rgba(11,42,36,.05)]' : 'bg-white/70'}`}>
+        <div className="flex h-16 items-center justify-between pl-4 pr-2.5">
+          <Link href="/" aria-label="Wonder to Build, home"><Logo size={38} /></Link>
+
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}
+                className={`rounded-full px-4 py-2.5 text-[.9375rem] font-semibold transition-colors ${isActive(l.href) ? 'bg-teal-50 text-brand' : 'text-ink/80 hover:bg-teal-50/70 hover:text-brand'}`}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/#waitlist" className="btn-primary !min-h-[44px] !px-5 !text-[.9rem] hidden sm:inline-flex">
+              Join the waitlist <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </Link>
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav"
+              className="lg:hidden inline-flex h-11 items-center gap-2 rounded-full px-4 font-bold text-ink hover:bg-teal-50 transition-colors">
+              {open ? <X size={20} weight="bold" aria-hidden="true" /> : <List size={20} weight="bold" aria-hidden="true" />}
+              {open ? 'Close' : 'Menu'}
+            </button>
           </div>
-          <span className="font-bold text-gray-900 text-sm tracking-tight">Wonder to Build</span>
-        </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-7">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`text-sm font-medium transition-colors no-underline ${
-                pathname === href || pathname.startsWith(href + '/')
-                  ? 'text-brand font-bold'
-                  : 'text-gray-500 hover:text-brand'
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-          <Link href="/donate" className="bg-brand text-white px-5 py-2 rounded-full text-xs font-bold tracking-wide hover:bg-teal-600 transition-colors no-underline">
-            Donate
-          </Link>
         </div>
 
-        {/* Mobile hamburger */}
-        <button onClick={() => setOpen(!open)} className="md:hidden p-2" aria-label="Toggle menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {open ? <path d="M18 6L6 18M6 6l12 12"/> : <><path d="M4 8h16"/><path d="M4 16h16"/></>}
-          </svg>
-        </button>
+        {open && (
+          <nav id="mobile-nav" aria-label="Main" className="lg:hidden px-3 pb-4 anim-rise">
+            <ul className="grid gap-1">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}
+                    className={`block rounded-2xl px-4 py-3.5 text-lg font-bold ${isActive(l.href) ? 'bg-teal-50 text-brand' : 'text-ink hover:bg-teal-50/70'}`}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/#waitlist" className="btn-primary w-full mt-3">Join the waitlist</Link>
+          </nav>
+        )}
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3">
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}
-              className="block text-sm font-medium text-gray-600 hover:text-brand no-underline py-1">
-              {label}
-            </Link>
-          ))}
-          <Link href="/donate" onClick={() => setOpen(false)}
-            className="block bg-brand text-white text-center px-5 py-2.5 rounded-full text-sm font-bold mt-3 no-underline">
-            Donate
-          </Link>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

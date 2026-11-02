@@ -1,4 +1,5 @@
 'use client';
+import { YoutubeLogo, LinkedinLogo, InstagramLogo } from '@phosphor-icons/react';
 
 export default function Contact() {
   return (
@@ -62,17 +63,11 @@ export default function Contact() {
 
             <div>
               <h3 className="text-sm font-bold mb-3">Find us online</h3>
-              <div className="space-y-2 text-sm">
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-brand transition-colors no-underline">
-                  📺 Future Frontiers on YouTube
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-brand transition-colors no-underline">
-                  💼 Wonder to Build on LinkedIn
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-brand transition-colors no-underline">
-                  📷 @wondertobuild on Instagram
-                </a>
-              </div>
+              <ul className="space-y-2.5 text-sm text-gray-500">
+                <li className="flex items-center gap-2.5"><YoutubeLogo size={22} weight="duotone" color="#EF4444" aria-hidden="true" />Future Frontiers on YouTube, coming soon</li>
+                <li className="flex items-center gap-2.5"><LinkedinLogo size={22} weight="duotone" color="#2E90FA" aria-hidden="true" />LinkedIn, coming soon</li>
+                <li className="flex items-center gap-2.5"><InstagramLogo size={22} weight="duotone" color="#EC4899" aria-hidden="true" />Instagram, coming soon</li>
+              </ul>
             </div>
 
             <div className="bg-gray-50 rounded-xl p-5 border border-gray-100">

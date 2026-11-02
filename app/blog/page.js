@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NotePencil } from '@phosphor-icons/react/dist/ssr';
 import { getAllPosts } from '../../lib/blog';
 
 export const metadata = { title: 'Blog — Wonder to Build' };
@@ -24,7 +25,7 @@ export default function Blog() {
       <section className="max-w-4xl mx-auto px-6 py-16">
         {posts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-6xl mb-4">📝</p>
+            <NotePencil size={64} weight="duotone" color="#0F6E56" className="mx-auto mb-4" aria-hidden="true" />
             <h2 className="text-xl font-bold mb-2">Coming soon</h2>
             <p className="text-gray-500">We&apos;re working on our first posts. Check back soon.</p>
           </div>
