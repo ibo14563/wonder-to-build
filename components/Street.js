@@ -85,7 +85,7 @@ export default function Street() {
             <g className={`lit ${on('park')}`}>
               <polygon points="1125.2,577 1121,582.2 1121,593.5 1122,594.2 1122,598.5 1125,607.5 1128.2,611.8 1134.2,614.8 1145.5,613.8 1146.8,612.5 1145.8,602.2 1144.8,601.5 1144.8,595.2 1143.8,594.5 1143.8,590.2 1142.8,589.5 1142.8,585.2 1140.8,579.2 1138.5,577 1135.2,577 1134.5,576" fill="#FF3344" />
               <circle cx="1272.3" cy="620.1" r="5" fill="#FF3344" />
-              <g className="waves" fill="none" stroke="#FF3344" strokeWidth="6" strokeLinecap="round"><path d="M1184 589Q1204 613 1185 637" /><path d="M1173 596Q1187 613 1174 630" /><path d="M1162 603.5Q1173 613 1162.5 623" /></g>
+              <g className="pings" fill="none" stroke="#FF3344" strokeWidth="6" strokeLinecap="round"><path d="M1184 589Q1204 613 1185 637" /><path d="M1173 596Q1187 613 1174 630" /><path d="M1162 603.5Q1173 613 1162.5 623" /></g>
             </g>
             <circle className={`lit ${on('cross')}`} cx="1397" cy="361.2" r="16.5" fill="#3CFA55" />
             <g fill="#4DA3FF">{[351.5, 321, 290.2, 259.4].map((y, i) => <circle key={y} className={`lit ${on('tank')}`} style={{ transitionDelay: m >= 325 ? `${i * 160}ms` : '0ms' }} cx="1814.6" cy={y} r="12" />)}</g>

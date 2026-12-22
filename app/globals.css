@@ -114,7 +114,7 @@ strong, b { font-weight: 700; }
 .street-in > .street-cone { left: 8.2873%; top: 38.674%; width: 17.4954%; height: 56.9061%; inset-inline-end: auto; bottom: auto; opacity: 0; transition: opacity .12s; } .street-in > .street-cone.is-on { opacity: 1; animation: flick .5s steps(1); }
 @keyframes flick { 0% { opacity: 1; } 20% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: .2; } 75% { opacity: 1; } }
 .lit { opacity: 0; transition: opacity .15s; } .lit.is-on { opacity: 1; }
-.waves path { animation: wave 1.4s infinite; } .waves path:nth-child(2) { animation-delay: .15s; } .waves path:nth-child(3) { animation-delay: .3s; } @keyframes wave { 0%, 65% { opacity: 1; } 78%, 88% { opacity: .2; } }
+.pings path { animation: wave 1.4s infinite; } .pings path:nth-child(2) { animation-delay: .15s; } .pings path:nth-child(3) { animation-delay: .3s; } @keyframes wave { 0%, 65% { opacity: 1; } 78%, 88% { opacity: .2; } }
 .here { fill: none; stroke: var(--white); stroke-width: 5; transform-box: fill-box; transform-origin: center; animation: here .6s var(--ease) both; } @keyframes here { from { transform: scale(2.2); opacity: 0; } }
 .street-list { background: #0C2045; padding-block: 18px 22px; }
 .street-list .wrap { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -123,7 +123,7 @@ strong, b { font-weight: 700; }
 .street-list button:hover { background: #28447D; } .street-list [aria-pressed='true'], .street-list [aria-pressed='true']:hover { background: var(--white); color: var(--navy); } .street-list [aria-pressed='true']::before { background: var(--green); }
 @media (max-width: 760px) { .street-in { width: 1080px; } }
 @media (min-width: 1000px) and (max-height: 800px) { .street-head { padding-top: 26px; padding-bottom: 0; align-items: start; } .street-head h2 { font-size: 2.1rem; } .street-head .lead { font-size: 1.125rem; margin-top: 8px; } .street-clock label { font-size: 2.1rem; } .street-clock p { min-height: 1.6em; font-size: 1.0625rem; } .street-view { margin-top: -14px; } }
-@media (prefers-reduced-motion: reduce) { .waves path, .here, .street-in > .street-cone.is-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pings path, .here, .street-in > .street-cone.is-on { animation: none; } }
 /* On phones and tablets the circuit comes right after the headline: a small win before a big decision. */
 @media (max-width: 999px) {
   .hero-text { display: contents; }
