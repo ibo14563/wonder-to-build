@@ -1,23 +1,26 @@
+import '@fontsource-variable/rubik';
+import '@fontsource-variable/nunito-sans';
+import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
-import Navbar from '../components/Navbar';
+import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
 export const metadata = {
-  title: 'Wonder to Build — Genuine Innovation Starts Here',
-  description: 'A 501(c)(3) nonprofit equipping students with hands-on tools, engineering mindset, and creative confidence to build genuine innovations.',
-  openGraph: {
-    title: 'Wonder to Build',
-    description: 'Hands-on engineering programs that teach students to create genuine innovations — not copy existing ones.',
-    type: 'website',
-  },
+  metadataBase: new URL('https://wonder-to-build-site.vercel.app'),
+  title: { default: 'Wonder to Build: hands-on electronics and code at Impact Hub Duhok', template: '%s | Wonder to Build' },
+  description: 'A hands-on course at Impact Hub Duhok where students aged 13 to 17 learn circuits, sensors and code, then invent something of their own.',
+  openGraph: { title: 'Wonder to Build', description: 'Build something the world has never seen.', type: 'website', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image' },
 };
+export const viewport = { themeColor: '#14213D' };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900 antialiased">
-        <Navbar />
-        <main>{children}</main>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Nav />
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

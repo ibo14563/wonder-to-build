@@ -24,6 +24,6 @@ We're creating a system that takes students from their first circuit all the way
 
 ## What comes next
 
-Our first Spark Workshops launch in Kurdistan schools in July 2026. If you're a student, an educator, a donor, or just someone who believes that every young person deserves the chance to build something real — we'd love to hear from you.
+**Update, December 2026:** our first full course, ten weeks long, starts in January 2027 at Impact Hub Duhok, with AUK CAPA. If you're a student, an educator, a donor, or just someone who believes that every young person deserves the chance to build something real — we'd love to hear from you.
 
 This is just the beginning.

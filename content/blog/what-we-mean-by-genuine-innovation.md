@@ -2,7 +2,7 @@
 title: "What We Mean by Genuine Innovation"
 date: "2026-05-20"
 author: "Ibrahim Hama Ahmed"
-category: "Student Stories"
+category: "Ideas"
 excerpt: "The difference between reproducing a project and creating one — and why it matters more than ever in the age of AI."
 ---
 
@@ -27,6 +27,6 @@ At Wonder to Build, every student learns to:
 
 The goal isn't to ban AI or reject tutorials. It's to make sure students are the ones doing the thinking.
 
-## The proof is in the portfolio
+## The proof is in the explanation
 
-Every Wonder to Build graduate has a GitHub Pages portfolio with timestamped, version-controlled, publicly verifiable work. That's not just a credential — it's a commitment to authenticity.
+Every student finishes our course with a project card: what they built, how it works, what they tested, what they'd improve, and who or what helped. That's not just a certificate. It's a commitment to authenticity.

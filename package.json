@@ -1,6 +1,6 @@
 {
   "name": "wonder-to-build",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,16 +8,14 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "^14.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/nunito-sans": "^5.1.0",
+    "@fontsource-variable/rubik": "^5.1.0",
+    "gray-matter": "^4.0.3",
+    "next": "^14.2.35",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "gray-matter": "^4.0.3",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1"
-  },
-  "devDependencies": {
-    "tailwindcss": "^3.4.0",
-    "postcss": "^8.4.0",
-    "autoprefixer": "^10.4.0"
   }
 }
