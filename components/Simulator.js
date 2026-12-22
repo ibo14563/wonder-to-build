@@ -69,33 +69,35 @@ function Night({ v, on }) {
     </svg>
   );
 }
+// The moving pieces. Each keeps the size it was drawn at, so one scale places it.
+const Piece = ({ n, w, h, ...rest }) => <image href={img(`demo/${n}.webp`)} width={w} height={h} {...rest} />;
+const Hills = () => <><rect x="-8" y="-8" width="1136" height="736" fill="#D8F1FB" /><svg width="1120" height="378" viewBox="430 -112 1120 378"><image href={img('street/day-2172.webp')} width="2172" height="724" /></svg><rect x="-8" y="374" width="1136" height="246" fill="#FDEDD8" /><rect x="-8" y="374" width="1136" height="14" fill="#F2D9B4" /></>;
+
 function Park({ v, on }) {
-  const x = 470 - 196 - (-v - 5) * 4.4;
+  const back = 800 - -v * 4.3;
   return (
-    <svg viewBox="0 0 560 360" aria-hidden="true">
-      <rect width="560" height="360" fill="#F3EFE7" /><rect y="284" width="560" height="76" fill="#53607A" /><path d="M20 322h420" stroke="#FFFDF9" strokeWidth="6" strokeDasharray="34 24" />
-      <rect x="480" y="120" width="80" height="172" fill="#C1121F" /><path d="M480 154h80M480 188h80M480 222h80M480 256h80M520 120v34M500 154v34M540 154v34M520 188v34M500 222v34M540 222v34M520 256v36" stroke="#FFADA8" strokeWidth="3" />
-      <g transform={`translate(${x} 0)`}>
-        <g className={on ? 'waves on' : 'waves'} fill="none" stroke="#C1121F" strokeWidth="6" strokeLinecap="round"><path d="M52 118a34 34 0 0 1 48 0" /><path d="M38 100a54 54 0 0 1 76 0" /></g>
-        <path d="M0 262v-34q2-22 26-26l22-34q8-14 26-14h40q18 0 28 14l20 32 22 6q12 4 12 20v36z" fill="#2F6FDE" />
-        <path d="M60 200l14-24q4-7 12-7h8v31zM106 169h10q9 0 14 8l14 23h-38z" fill="#DCE9FB" />
-        <circle cx="46" cy="264" r="24" fill="#0C1428" /><circle cx="46" cy="264" r="10" fill="#C9CFDA" /><circle cx="150" cy="264" r="24" fill="#0C1428" /><circle cx="150" cy="264" r="10" fill="#C9CFDA" />
-        <rect x="190" y="220" width="8" height="16" rx="3" fill="#FFD23F" />
-      </g>
+    <svg viewBox="0 0 1120 720" aria-hidden="true">
+      <Hills /><rect x="-8" y="612" width="1136" height="120" fill="#14213D" /><path d="M20 670h1080" stroke="#FFFDF9" strokeWidth="8" strokeDasharray="60 44" />
+      <g transform="translate(812 184) scale(.695)"><Piece n="wall" w={721} h={623} /></g>
+      <path d={`M${back + 6} 421H812`} stroke={on ? '#C1121F' : '#14213D'} strokeWidth="6" strokeDasharray="10 10" />
+      <g transform={`translate(${back - 522} 326) scale(.435)`}><Piece n="car" w={1203} h={668} /></g>
+      <g className={on ? 'waves on' : 'waves'} fill="none" stroke="#C1121F" strokeWidth="12" strokeLinecap="round"><path d="M906 152a48 48 0 0 1 68 0" /><path d="M880 120a86 86 0 0 1 120 0" /></g>
     </svg>
   );
 }
 function Bin({ v, on, thing }) {
-  const x = 60 + (40 + v) * 5.2;
+  const tip = 622 - -v * 11;
+  const s = 0.36;
   return (
-    <svg viewBox="0 0 560 360" aria-hidden="true">
-      <rect width="560" height="360" fill="#DDF0E1" /><rect y="312" width="560" height="48" fill="#B9DDC0" />
-      <path d="M338 164h150l-16 150H354z" fill="#2A9D3F" /><path d="M376 190l6 100M413 190v100M450 190l-6 100" stroke="#1E7A30" strokeWidth="8" strokeLinecap="round" />
-      <g className="lid" style={{ transform: `rotate(${on ? 68 : 0}deg)` }}><rect x="326" y="142" width="174" height="24" rx="10" fill="#14213D" /><rect x="396" y="130" width="34" height="14" rx="6" fill="#14213D" /></g>
-      <rect x="322" y="196" width="22" height="34" rx="5" fill="#0C1428" /><circle cx="328" cy="206" r="4.5" fill="#C9CFDA" /><circle cx="328" cy="220" r="4.5" fill="#C9CFDA" />
-      {thing === 'cat' && <g transform={`translate(${x - 8} 150)`}><path d="M-76 118q-34-6-30-46" fill="none" stroke="#14213D" strokeWidth="11" strokeLinecap="round" /><path d="M-82 162v-34q0-28 34-28h48q24 0 26 24v38h-15v-28h-62v28z" fill="#14213D" /><path d="M-6 96 2 60l16 13h16l15-13 7 34q4 34-24 35-30 0-26-33z" fill="#14213D" /><path d="M24 104q18-8 30 0-1 22-20 24-14-4-10-24z" fill="#FFFDF9" /><circle cx="22" cy="93" r="4" fill="#FFD23F" /><circle cx="42" cy="93" r="4" fill="#FFD23F" /><path d="M31 103h9l-4 6z" fill="#FFADA8" /></g>}
-      {thing === 'banana' && <g transform={`translate(${x} 150)`}><rect x="-124" y="46" width="66" height="40" rx="10" fill="#2F6FDE" /><path d="M-62 50h34q16 2 16 16t-16 16h-34z" fill="#E3B58F" /><path d="M-30 40q50 42 98 10 8-5 10 2 2 8-8 17-48 40-106-12z" fill="#FFD23F" /><path d="M64 52q8-6 13-2t-3 14z" fill="#7A4A00" /><path d="M-34 42l8-6 8 9-10 9z" fill="#7A4A00" /></g>}
-      {thing === 'hand' && <g transform={`translate(${x} 150)`}><rect x="-90" y="40" width="80" height="44" rx="10" fill="#C1121F" /><path d="M-16 42h34q20 0 30 8l26 10q8 4 4 11-4 6-12 4l-22-4v13H-16z" fill="#E3B58F" /><path d="M14 42q8-20 20-20 8 2 4 11l-8 15z" fill="#E3B58F" /></g>}
+    <svg viewBox="0 0 1120 720" aria-hidden="true">
+      <Hills /><rect x="-8" y="612" width="1136" height="120" fill="#F8B33E" />
+      <g transform="translate(640 322) scale(.476)">
+        <Piece n="bin" w={930} h={701} />
+        <g className="lid" style={{ transformOrigin: '886px 43px', transform: `rotate(${on ? 50 : 0}deg)` }}><Piece n="lid" w={930} h={94} /></g>
+      </g>
+      {thing === 'cat'
+        ? <g transform={`translate(${tip - 965 * s} ${656 - 795 * s}) scale(${s})`}><Piece n="cat" w={966} h={795} /></g>
+        : <g transform={`translate(${tip - 1284 * s} ${thing === 'banana' ? 316 : 331}) scale(${s})`}><rect x="-2000" y={thing === 'banana' ? 149 : 108} width="2130" height="238" fill="#2459C4" /><Piece n={thing} w={1286} h={thing === 'banana' ? 396 : 355} /></g>}
     </svg>
   );
 }
