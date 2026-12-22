@@ -2,17 +2,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Lesson one, live: a circuit does nothing until its loop is complete.
-// Drag the yellow wire to the LED's empty hole, or press the button.
-const REST = { x: 424, y: 520 };
+// Drag the yellow wire into any hole. The board behaves like a real one: the five
+// holes in a column share a strip of metal, and the long rails run sideways.
+const REST = { x: 424, y: 572 };
 const SOCKET = { x: 454, y: 316 };
 
+const TOP = [244, 268, 292, 316, 340];
+const LOW = [384, 408, 432, 456, 480];
 const holes = [];
-for (let c = 0; c < 19; c++) for (const y of [176, 200, 244, 268, 292, 316, 340, 384, 408, 432]) holes.push([214 + c * 24, y]);
+for (let c = 0; c < 19; c++) for (const y of [176, 200, ...TOP, ...LOW]) holes.push([214 + c * 24, y]);
+const taken = new Set(['406-268', '454-268', '310-292', '406-292']);
 
-const wirePath = ({ x, y }) => `M206 474C206 384 ${x - 84} ${y - 70} ${x - 68} ${y + 46}S${x} ${y + 132} ${x} ${y + 40}`;
+// Which strip of metal is under this hole, and what happens if ground goes there?
+function strip([x, y]) {
+  if (y <= 200) return { x: 205, y: y - 9, w: 452, h: 18, lit: false, say: 'That’s a rail. Its metal runs sideways and never touches the LED. Try closer to the LED’s legs.' };
+  const rows = y <= 340 ? TOP : LOW;
+  const s = { x: x - 9, y: rows[0] - 9, w: 18, h: 114, lit: false };
+  if (rows === TOP && x === 454) return { ...s, lit: true, say: 'You closed the loop, so electricity flows through the LED. These five holes share one strip of metal, so any free one works.' };
+  if (rows === TOP && x === 406) return { ...s, say: 'That’s the LED’s other leg. The electricity goes around the LED instead of through it.' };
+  return { ...s, say: 'Not that one. These five holes share a strip of metal, but the LED isn’t on it.' };
+}
+
+const wirePath = ({ x, y }) => `M206 518C206 420 ${x - 84} ${y - 70} ${x - 68} ${y + 46}S${x} ${y + 132} ${x} ${y + 40}`;
 
 export default function LoopHero() {
-  const [lit, setLit] = useState(false);
+  const [hole, setHole] = useState(null);
+  const under = hole && strip(hole);
+  const lit = Boolean(under?.lit);
   const [held, setHeld] = useState(false);
   const svg = useRef(null);
   const wire = useRef(null);
@@ -46,10 +62,10 @@ export default function LoopHero() {
     p.raf = requestAnimationFrame(step);
   }, [draw]);
 
-  const go = useCallback((on) => {
-    const t = on ? SOCKET : REST;
-    Object.assign(s.current, { tx: t.x, ty: t.y, held: false });
-    setLit(on); setHeld(false); run();
+  const go = useCallback((to) => {
+    const t = to || [REST.x, REST.y];
+    Object.assign(s.current, { tx: t[0], ty: t[1], held: false });
+    setHole(to); setHeld(false); run();
   }, [run]);
 
   useEffect(() => {
@@ -64,34 +80,42 @@ export default function LoopHero() {
   };
   const down = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    s.current.held = true; setHeld(true); setLit(false);
+    s.current.held = true; setHeld(true); setHole(null);
     move(e); run();
   };
   const move = (e) => {
     if (!s.current.held) return;
     const p = point(e);
     s.current.tx = Math.max(230, Math.min(660, p.x));
-    s.current.ty = Math.max(230, Math.min(560, p.y - 24));
+    s.current.ty = Math.max(172, Math.min(610, p.y - 24));
   };
   const up = () => {
     if (!s.current.held) return;
     const { tx, ty } = s.current;
-    go(Math.hypot(tx - SOCKET.x, ty - SOCKET.y) < 62);
+    let best = null;
+    let near = 34;
+    for (const h of holes) {
+      const d = Math.hypot(tx - h[0], ty - h[1]);
+      if (d < near && !taken.has(h.join('-'))) { near = d; best = h; }
+    }
+    go(best);
   };
 
   return (
-    <div className={`loop ${lit ? 'is-lit' : ''} ${held ? 'is-held' : ''}`}>
-      <svg ref={svg} viewBox="0 0 700 660" role="img" aria-label={lit ? 'The circuit is complete and the LED is on.' : 'An Arduino and a breadboard. One wire is unplugged, so the LED is off.'}>
+    <div className={`loop ${under ? 'is-in' : ''} ${lit ? 'is-lit' : ''} ${held ? 'is-held' : ''}`}>
+      <p className="loop-ask">Can you make it light up?</p>
+      <svg ref={svg} viewBox="0 60 700 644" role="img" aria-label={lit ? 'The circuit is complete and the LED is on.' : 'An Arduino and a breadboard. One wire is unplugged, so the LED is off.'}>
         <g className="glow"><circle cx="430" cy="136" r="186" /><circle cx="430" cy="136" r="138" /><circle cx="430" cy="136" r="92" /></g>
 
-        <rect x="190" y="150" width="482" height="308" rx="18" fill="#F3EFE7" />
+        <rect x="190" y="150" width="482" height="356" rx="18" fill="#F3EFE7" />
         <path d="M208 162h446" stroke="#C1121F" strokeWidth="3" /><path d="M208 214h446" stroke="#2F6FDE" strokeWidth="3" />
         <rect x="190" y="354" width="482" height="16" fill="#E6DFD3" />
+        {under && <rect className="metal" key={hole.join()} x={under.x} y={under.y} width={under.w} height={under.h} rx="5" />}
         {holes.map(([x, y]) => <rect key={`${x}-${y}`} x={x - 3.5} y={y - 3.5} width="7" height="7" rx="1.5" fill="#B9AFA0" />)}
 
         {/* 5V wire and resistor */}
-        <path d="M130 474C130 330 262 236 310 292" className="w-red" />
-        <path d="M130 474C130 330 262 236 310 292" className="flow" />
+        <path d="M130 518C130 360 262 236 310 292" className="w-red" />
+        <path d="M130 518C130 360 262 236 310 292" className="flow" />
         <path d="M310 292H406" stroke="#8791A5" strokeWidth="4" />
         <g transform="translate(330 281)"><rect width="56" height="22" rx="9" fill="#E3C48F" /><rect x="11" width="6" height="22" fill="#7A3E12" /><rect x="22" width="6" height="22" fill="#14213D" /><rect x="33" width="6" height="22" fill="#C1121F" /></g>
 
@@ -104,7 +128,7 @@ export default function LoopHero() {
         <g className="socket"><circle cx="454" cy="316" r="13" /><circle cx="454" cy="316" r="13" className="ping" /></g>
 
         {/* Arduino */}
-        <g>
+        <g transform="translate(0 44)">
           <rect x="16" y="462" width="318" height="172" rx="16" fill="#2F6FDE" />
           <rect x="0" y="500" width="62" height="56" rx="6" fill="#C9CFDA" /><rect x="0" y="592" width="46" height="34" rx="5" fill="#0C1428" />
           <rect x="96" y="466" width="222" height="22" rx="4" fill="#0C1428" />
@@ -125,8 +149,8 @@ export default function LoopHero() {
         </g>
       </svg>
       <div className="loop-say">
-        <button type="button" className="btn btn-sun" aria-pressed={lit} onClick={() => go(!lit)}>{lit ? 'Unplug it' : 'Plug in the wire'}</button>
-        <p aria-live="polite">{lit ? 'The loop is complete, so the light comes on. That’s your first lesson.' : 'One wire is loose. No complete path, no power.'}</p>
+        <button type="button" className="btn btn-sun" onClick={() => go(lit ? null : [SOCKET.x, SOCKET.y])}>{lit ? 'Unplug it' : under ? 'Show me where' : 'Plug in the wire'}</button>
+        <p aria-live="polite">{under ? under.say : 'The board has power, but one wire is loose. Drag it into a hole.'}</p>
       </div>
     </div>
   );

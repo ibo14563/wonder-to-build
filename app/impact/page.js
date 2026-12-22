@@ -20,7 +20,7 @@ export default function Impact() {
         <div className="wrap">
           <dl className="nums nums-big">{pilot.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
           <div className="cols-2 gap-top">
-            <div><h2>The pilot</h2><p>About 20 students at Duhok British International School spent a day on circuits and code, with three of their teachers beside them and 14 volunteers helping. Everyone received a certificate of participation from the American University of Kurdistan. The top three in the closing quiz each won an Arduino starter kit.</p><p>It showed us that students want this, and that one day isn’t enough. That’s why the next step is a ten-week course.</p></div>
+            <div><h2>The pilot</h2><p>About 20 students at Duhok British International School spent a day on circuits and code, with three of their teachers beside them and 14 volunteers helping. Everyone received a certificate of participation from the American University of Kurdistan. The top three in the closing quiz each won an Arduino starter kit.</p><p>It showed us that students want this. It couldn’t show how much they learned or remembered, because one day is too short and we didn’t measure it. The ten-week course is built to answer that.</p></div>
             <img src={img('students-workshop.jpg')} alt="Students stand around a table with an orange robotic arm" width="1024" height="768" loading="lazy" />
           </div>
         </div>

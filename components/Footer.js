@@ -5,7 +5,7 @@ import { site } from '../lib/site';
 const cols = [
   ['Learn', [['/course', 'The 10-week course'], ['/programs', 'All programs'], ['/course#kit', 'What’s in the kit']]],
   ['About', [['/our-story', 'Our story'], ['/impact', 'Impact'], ['/blog', 'Blog']]],
-  ['Take part', [['/join', 'Join a course'], ['/join#school', 'Bring us to your school'], ['/support', 'Support us'], ['/contact', 'Contact']]],
+  ['Take part', [['/join', 'Join a course'], ['/join#parent', 'For parents'], ['/join#school', 'Bring us to your school'], ['/support', 'Support us'], ['/contact', 'Contact']]],
 ];
 
 export default function Footer() {
@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-say">
             <Mark size={72} />
-            <p>Build something the world has never seen.</p>
+            <p>If you can’t explain it, you didn’t build it.</p>
           </div>
           {cols.map(([t, ls]) => (
             <nav key={t} aria-label={t}>

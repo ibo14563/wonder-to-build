@@ -1,9 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Three builds from the course, simplified. Move the world, and watch the code decide.
 const builds = {
   night: {
+    dare: 'Can you turn the lamp on without making it dark?',
     tab: 'Night light', session: 'Session 4', who: 'It helps anyone walking home after dark.',
     world: 'How dark is it?', lo: 'Daylight', hi: 'Night', min: 200, max: 700, start: 260, step: 5,
     knob: 'DARK_LEVEL', k0: 450, kmin: 250, kmax: 650, kstep: 50,
@@ -16,9 +17,10 @@ const builds = {
       ['off', '  digitalWrite(5, LOW);   // lamp off'],
       ['', '}'],
     ],
-    say: (on) => (on ? 'Dark enough. The lamp turns on.' : 'Still light out. The lamp stays off.'),
+    say: (on, { v }) => (on ? (v <= 450 ? 'The sun didn’t move. You changed the rule.' : 'Dark enough. The lamp turns on.') : v > 450 ? 'It’s dark, but your rule says wait.' : 'Still light out. The lamp stays off.'),
   },
   park: {
+    dare: 'Can you make it warn the driver sooner?',
     tab: 'Parking sensor', session: 'Session 6', who: 'It helps a driver who can’t see the wall.',
     world: 'How far is the wall?', lo: '60 cm', hi: '5 cm', min: -60, max: -5, start: -48, step: 1,
     knob: 'TOO_CLOSE', k0: 20, kmin: 10, kmax: 40, kstep: 5,
@@ -31,11 +33,12 @@ const builds = {
       ['off', '  noTone(8);              // quiet'],
       ['', '}'],
     ],
-    say: (on) => (on ? 'Too close. The buzzer beeps.' : 'Plenty of room. It stays quiet.'),
+    say: (on, { v }) => (on ? (-v >= 20 ? 'You changed the rule, so the driver hears it sooner.' : 'Too close. The buzzer beeps.') : -v < 20 ? 'The wall is close, but your rule says wait.' : 'Plenty of room. It stays quiet.'),
   },
   bin: {
+    dare: 'Does this bin know what a hand is?',
     tab: 'Smart bin lid', session: 'Session 6', who: 'It helps anyone with full or messy hands.',
-    world: 'How close is your hand?', lo: 'Far', hi: 'Near', min: -40, max: -3, start: -34, step: 1,
+    world: 'How close is it?', lo: 'Far', hi: 'Near', min: -40, max: -3, start: -34, step: 1,
     knob: 'WAVE', k0: 15, kmin: 5, kmax: 30, kstep: 5,
     on: (v, k) => -v < k, read: (v) => `distance = ${-v} cm`,
     lines: (k) => [
@@ -46,7 +49,7 @@ const builds = {
       ['off', '  lid.write(0);           // closed'],
       ['', '}'],
     ],
-    say: (on) => (on ? 'A hand is near. The servo opens the lid.' : 'Nobody there. The lid stays shut.'),
+    say: (on, { thing }) => (on ? { hand: 'A hand is near, so the lid opens. Now try the banana.', banana: 'A banana fooled it. The bin can’t see. It only measures distance.', cat: 'It opened for a cat. The bin can’t see. It only measures distance.' }[thing] : 'Nothing close enough. The lid stays shut.'),
   },
 };
 
@@ -82,7 +85,7 @@ function Park({ v, on }) {
     </svg>
   );
 }
-function Bin({ v, on }) {
+function Bin({ v, on, thing }) {
   const x = 60 + (40 + v) * 5.2;
   return (
     <svg viewBox="0 0 560 360" aria-hidden="true">
@@ -90,7 +93,9 @@ function Bin({ v, on }) {
       <path d="M338 164h150l-16 150H354z" fill="#2A9D3F" /><path d="M376 190l6 100M413 190v100M450 190l-6 100" stroke="#1E7A30" strokeWidth="8" strokeLinecap="round" />
       <g className="lid" style={{ transform: `rotate(${on ? 68 : 0}deg)` }}><rect x="326" y="142" width="174" height="24" rx="10" fill="#14213D" /><rect x="396" y="130" width="34" height="14" rx="6" fill="#14213D" /></g>
       <rect x="322" y="196" width="22" height="34" rx="5" fill="#0C1428" /><circle cx="328" cy="206" r="4.5" fill="#C9CFDA" /><circle cx="328" cy="220" r="4.5" fill="#C9CFDA" />
-      <g transform={`translate(${x} 150)`}><rect x="-90" y="40" width="80" height="44" rx="10" fill="#C1121F" /><path d="M-16 42h34q20 0 30 8l26 10q8 4 4 11-4 6-12 4l-22-4v13H-16z" fill="#E3B58F" /><path d="M14 42q8-20 20-20 8 2 4 11l-8 15z" fill="#E3B58F" /></g>
+      {thing === 'cat' && <g transform={`translate(${x - 8} 150)`}><path d="M-76 118q-34-6-30-46" fill="none" stroke="#14213D" strokeWidth="11" strokeLinecap="round" /><path d="M-82 162v-34q0-28 34-28h48q24 0 26 24v38h-15v-28h-62v28z" fill="#14213D" /><path d="M-6 96 2 60l16 13h16l15-13 7 34q4 34-24 35-30 0-26-33z" fill="#14213D" /><path d="M24 104q18-8 30 0-1 22-20 24-14-4-10-24z" fill="#FFFDF9" /><circle cx="22" cy="93" r="4" fill="#FFD23F" /><circle cx="42" cy="93" r="4" fill="#FFD23F" /><path d="M31 103h9l-4 6z" fill="#FFADA8" /></g>}
+      {thing === 'banana' && <g transform={`translate(${x} 150)`}><rect x="-124" y="46" width="66" height="40" rx="10" fill="#2F6FDE" /><path d="M-62 50h34q16 2 16 16t-16 16h-34z" fill="#E3B58F" /><path d="M-30 40q50 42 98 10 8-5 10 2 2 8-8 17-48 40-106-12z" fill="#FFD23F" /><path d="M64 52q8-6 13-2t-3 14z" fill="#7A4A00" /><path d="M-34 42l8-6 8 9-10 9z" fill="#7A4A00" /></g>}
+      {thing === 'hand' && <g transform={`translate(${x} 150)`}><rect x="-90" y="40" width="80" height="44" rx="10" fill="#C1121F" /><path d="M-16 42h34q20 0 30 8l26 10q8 4 4 11-4 6-12 4l-22-4v13H-16z" fill="#E3B58F" /><path d="M14 42q8-20 20-20 8 2 4 11l-8 15z" fill="#E3B58F" /></g>}
     </svg>
   );
 }
@@ -100,12 +105,28 @@ export default function Simulator() {
   const [id, setId] = useState('night');
   const [vals, setVals] = useState({ night: 260, park: -48, bin: -34 });
   const [knobs, setKnobs] = useState({ night: 450, park: 20, bin: 15 });
+  const [thing, setThing] = useState('hand');
+  const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const b = builds[id];
   const v = vals[id];
   const k = knobs[id];
   const on = b.on(v, k);
   const S = Scene[id];
-  const nudge = (d) => setKnobs({ ...knobs, [id]: Math.max(b.kmin, Math.min(b.kmax, k + d * b.kstep)) });
+  const nudge = (d) => { setKnobs({ ...knobs, [id]: Math.max(b.kmin, Math.min(b.kmax, k + d * b.kstep)) }); };
+  const move = (n) => { cancelAnimationFrame(raf.current); setVals((o) => ({ ...o, [id]: n })); };
+  // Send the chosen object toward the bin.
+  const bring = (t) => {
+    setThing(t); cancelAnimationFrame(raf.current);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setVals((o) => ({ ...o, bin: -8 })); return; }
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 1300);
+      setVals((o) => ({ ...o, bin: Math.round(-40 + 32 * (1 - (1 - p) ** 2)) }));
+      if (p < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+  };
   const label = { s: 'Sense', t: 'Think', on: 'Act', off: 'Act' };
 
   return (
@@ -116,11 +137,17 @@ export default function Simulator() {
         ))}
       </div>
       <div className="sim-world">
-        <S v={v} on={on} />
+        <S v={v} on={on} thing={thing} />
         <div className="sim-slide">
+          <p className="dare">{b.dare}</p>
+          {id === 'bin' && (
+            <div className="things" role="group" aria-label="Choose what to hold in front of the bin">
+              {[['hand', 'A hand'], ['banana', 'A banana'], ['cat', 'A cat']].map(([t, l]) => <button key={t} type="button" aria-pressed={thing === t} onClick={() => bring(t)}>{l}</button>)}
+            </div>
+          )}
           <label htmlFor="world">{b.world}</label>
-          <input id="world" type="range" min={b.min} max={b.max} step={b.step} value={v} onChange={(e) => setVals({ ...vals, [id]: +e.target.value })} aria-valuetext={b.read(v)} />
-          <p><span>{b.lo}</span><span>{b.hi}</span></p>
+          <input id="world" type="range" min={b.min} max={b.max} step={b.step} value={v} onChange={(e) => move(+e.target.value)} aria-valuetext={b.read(v)} />
+          <p className="ends"><span>{b.lo}</span><span>{b.hi}</span></p>
         </div>
       </div>
       <div className="sim-code">
@@ -137,8 +164,8 @@ export default function Simulator() {
             );
           })}
         </ol>
-        <p className="serial"><span>Serial Monitor</span>{b.read(v)}</p>
-        <p className="sim-say" aria-live="polite"><strong>{b.say(on)}</strong> {b.who}</p>
+        <dl className="serial"><div><dt>Sensor reading</dt><dd>{Math.abs(v)}{id === 'night' ? '' : ' cm'}</dd></div><div><dt>Your number</dt><dd>{k}{id === 'night' ? '' : ' cm'}</dd></div></dl>
+        <p className="sim-say" aria-live="polite"><strong>{b.say(on, { v, thing })}</strong> {b.who}</p>
       </div>
     </div>
   );

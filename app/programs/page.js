@@ -15,12 +15,12 @@ export default function Programs() {
   return (
     <>
       <section className="top blue">
-        <div className="wrap"><h1>One curriculum, three sizes.</h1><p className="lead">Take a day, a week or ten weeks. The builds are the same; the longer you stay, the more of it becomes your own.</p></div>
+        <div className="wrap"><h1>One curriculum, three sizes.</h1><p className="lead">Try electronics for a day, a week or ten weeks. You start with a circuit we show you. Stay longer and you design your own.</p></div>
       </section>
       <section className="sizes">
-        <article className="size s-day"><div className="wrap"><h2>One day</h2><div><h3>Spark Workshop</h3><p>About three and a half hours at your school. Students make their first circuit and code in a simulator, so all you need is a room with computers or tablets.</p><p><strong>For schools.</strong> Free.</p><A href="/join#school" className="btn">Ask for a workshop</A></div></div></article>
+        <article className="size s-day"><div className="wrap"><h2>One day</h2><div><h3>Spark Workshop</h3><p>About three and a half hours at your school. Students make their first circuit and code in a simulator, so all you need is a room with a projector, internet, and a laptop or tablet for each pair.</p><p><strong>For schools.</strong> Free.</p><A href="/join#school" className="btn">Ask for a workshop</A></div></div></article>
         <article className="size s-week"><div className="wrap"><h2>One week</h2><div><h3>Maker Camp</h3><p>Five days, two hours a day, one unit each day. Core builds only: a traffic light, a night light, a parking sensor, then a small project to show on the last day.</p><p><strong>For summer programs and youth centers.</strong> Ready to run when a host asks for it.</p><A href="/join#school" className="btn">Host a camp</A></div></div></article>
-        <article className="size s-ten"><div className="wrap"><h2>Ten weeks</h2><div><h3>The full course</h3><p>Everything: five units, then a team project for a real person and a public show. Our first group starts in {cohort.start} at {cohort.place}, with {cohort.with}.</p><p><strong>For students aged {cohort.ages}.</strong> No experience needed.</p><div className="acts"><A href="/join" className="btn">Join the course</A><A href="/course" className="link">See what you’ll build</A></div></div></div></article>
+        <article className="size s-ten"><div className="wrap"><h2>Ten weeks</h2><div><h3>The full course</h3><p>Everything: five units, then a team project for a real person and a public show. Our first group starts in {cohort.start} at {cohort.place}, with CAPA, the American University of Kurdistan’s Center for Academic and Professional Advancement.</p><p><strong>For students aged {cohort.ages}.</strong> No experience needed.</p><div className="acts"><A href="/join" className="btn">Join the course</A><A href="/course" className="link">See what you’ll build</A></div></div></div></article>
       </section>
       <section className="band">
         <div className="wrap split">

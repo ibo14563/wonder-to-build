@@ -1,5 +1,6 @@
 import A, { img } from '../components/A';
 import LoopHero from '../components/LoopHero';
+import Street from '../components/Street';
 import Simulator from '../components/Simulator';
 import CoursePath from '../components/CoursePath';
 import { cohort, pilot } from '../lib/site';
@@ -31,11 +32,13 @@ export default function Home() {
         </dl>
       </section>
 
+      <Street />
+
       <section className="band">
         <div className="wrap">
           <div className="head">
             <h2>Sense. Think. Act.</h2>
-            <p className="lead">Every smart device notices something, decides, then does something. These are three builds from the course. Move the slider, then change the number in the code.</p>
+            <p className="lead">A sensor measures something. Your code decides what happens next. Try three builds from the course: move the slider, then change the number in the code.</p>
           </div>
           <Simulator />
           <p className="fine">A simulation, simplified from Sessions 4 and 6. In class it’s real parts on a real board.</p>
@@ -46,7 +49,7 @@ export default function Home() {
         <div className="wrap path-grid">
           <div className="path-head">
             <h2>From first light to your own invention.</h2>
-            <p className="lead">Five units teach the building blocks. After that, teams spend the second half of the course on a bigger project for a real person.</p>
+            <p className="lead">First you’ll build lights, alarms and moving parts. Then you’ll use them to help a real person.</p>
             <A href="/course" className="btn btn-sun">See the whole course</A>
           </div>
           <CoursePath />
@@ -55,10 +58,10 @@ export default function Home() {
 
       <section className="band red joke">
         <div className="wrap">
-          <p className="big">Reset a Facebook password and people call you a hacker. Copy a circuit from YouTube and they call you an inventor.</p>
+          <h2 className="big">If you can’t explain it, you didn’t build it.</h2>
           <div className="cols-2">
-            <p>The joke is funny because it’s true. Nobody asks: did you design this? Do you know why it works? Could you build a different one? And now AI can hand you a whole project you can’t explain.</p>
-            <p>So we teach the part that’s missing. Every student can say what they built, what they changed, what broke and who or what helped. <strong>If you can’t explain it, you didn’t build it.</strong></p>
+            <p><strong>Ibrahim, who started Wonder to Build, learned electronics from YouTube.</strong> A video is a good way to begin. The interesting part comes when you close it.</p>
+            <p>Can you change the circuit? Can you fix it when it breaks? Can you say why it works? AI can hand you a whole project now, so those questions matter more than ever. They’re what we teach.</p>
           </div>
         </div>
       </section>
@@ -70,8 +73,8 @@ export default function Home() {
             <img src={img('students-tablets.jpg')} alt="Students follow along on tablets" width="1024" height="768" loading="lazy" />
           </div>
           <div>
-            <h2>We’ve tried it. It worked.</h2>
-            <p className="lead">Our pilot was one day at Duhok British International School. Students built, coded and sat a quiz, and everyone left with a certificate from the American University of Kurdistan.</p>
+            <h2>One day wasn’t enough.</h2>
+            <p className="lead">Our pilot was a single day at Duhok British International School. Students built circuits and wrote code. A day can start something, but it can’t show how much they learned. That’s why the next step is ten weeks, with a quiz at the start and the end.</p>
             <dl className="nums">{pilot.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
             <A href="/impact" className="link">What we learned, and what we’ll measure next</A>
           </div>
@@ -79,7 +82,7 @@ export default function Home() {
       </section>
 
       <section className="doors">
-        <A href="/join" className="door door-sun"><h2>Students</h2><p>No experience, no laptop of your own, no parts to buy. Bring a question.</p><span>Join a course</span></A>
+        <A href="/join" className="door door-sun"><h2>Students</h2><p>No experience needed, and no parts to buy. Parents, your answers are in here too.</p><span>See the course details</span></A>
         <A href="/join#school" className="door door-blue"><h2>Schools</h2><p>One day, one room. We bring the instructor and run a Spark Workshop with your students.</p><span>Ask for a workshop</span></A>
         <A href="/join#help" className="door door-navy"><h2>Helpers</h2><p>Engineers, teachers and university students: help a table of teenagers get unstuck.</p><span>Volunteer with us</span></A>
       </section>

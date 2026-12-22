@@ -54,7 +54,7 @@ export default function Course() {
 
       <section className="band">
         <div className="wrap">
-          <div className="head"><h2>Two hours, minute by minute</h2><p className="lead">Every session has the same shape, so students spend their energy on building.</p></div>
+          <div className="head"><h2>Two hours, minute by minute</h2><p className="lead">First you predict. Then you build, test and explain.</p></div>
           <ol className="clock">
             {session.map(([m, t, d, c]) => <li key={t} className={`c-${c}`} style={{ '--m': m }}><strong>{t}</strong><span>{m} min</span><p>{d}</p></li>)}
           </ol>

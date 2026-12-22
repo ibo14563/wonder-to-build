@@ -1,13 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { site } from '../lib/site';
+import { visitors } from '../lib/join';
 
-const kinds = {
-  student: { tab: 'I want to join', ask: 'What would you like to build? It’s fine if you don’t know yet.', extra: 'Your age and grade' },
-  school: { tab: 'I’m from a school', ask: 'Tell us about your school', extra: 'School name and city' },
-  help: { tab: 'I want to help', ask: 'How would you like to help?', extra: 'What you do, and where you’re based' },
-  other: { tab: 'Something else', ask: 'What’s on your mind?', extra: 'Organization (optional)' },
-};
+const kinds = visitors;
 const open = Boolean(site.email || site.formEndpoint);
 
 export default function JoinForm({ start = 'student' }) {
@@ -44,6 +40,13 @@ export default function JoinForm({ start = 'student' }) {
   };
 
   return (
+    <div className="wrap split">
+    <div className="desk">
+      <h1>{k.title}</h1>
+      <p className="lead">{k.lead}</p>
+      <dl className="facts">{k.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      {site.email && <p className="fine">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+    </div>
     <form className="form" onSubmit={send} noValidate>
       <fieldset>
         <legend>Who’s writing?</legend>
@@ -60,8 +63,8 @@ export default function JoinForm({ start = 'student' }) {
       </div>
       <p><label htmlFor="f-extra">{k.extra}</label><input id="f-extra" name="extra" value={f.extra} onChange={set} /></p>
       <p><label htmlFor="f-msg">{k.ask}</label><textarea id="f-msg" name="message" rows={5} value={f.message} onChange={set} /></p>
-      {kind === 'student' && <p className="note">If you’re under 18, ask a parent or guardian before you send this.</p>}
-      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send'}</button>
+      {k.note && <p className="note">{k.note}</p>}
+      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : k.send}</button>
       <p role="status" className="form-state">
         {state === 'sent' && 'Sent. We’ll write back to the email you gave.'}
         {state === 'mail' && `Your email app should now be open. Press send there, or write to ${site.email}.`}
@@ -69,5 +72,6 @@ export default function JoinForm({ start = 'student' }) {
         {state === 'closed' && 'Messages aren’t open yet, so nothing was sent. Please come back soon.'}
       </p>
     </form>
+    </div>
   );
 }
