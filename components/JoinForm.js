@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Scene } from './A';
 import { site } from '../lib/site';
 import { visitors } from '../lib/join';
 
@@ -46,6 +47,7 @@ export default function JoinForm({ start = 'student' }) {
       <p className="lead">{k.lead}</p>
       <dl className="facts">{k.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       {site.email && <p className="fine">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      <Scene key={k.pic} name={k.pic} className="desk-pic" />
     </div>
     <form className="form" onSubmit={send} noValidate>
       <fieldset>

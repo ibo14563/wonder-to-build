@@ -1,4 +1,4 @@
-import A, { img } from '../../components/A';
+import A, { img, Scene } from '../../components/A';
 import { site, cohort } from '../../lib/site';
 
 export const metadata = { title: 'Our story', description: 'How a student from Qalladizah started a place for teenagers in Kurdistan to build original things.' };
@@ -23,7 +23,7 @@ export default function OurStory() {
       </section>
       <section className="band">
         <div className="wrap split">
-          <h2>Ibrahim’s story</h2>
+          <div><h2>Ibrahim’s story</h2><Scene name="start" className="under" alt="A boy in a mountain town at night, learning to light an LED from a video" /></div>
           <div className="read">
             <p>Ibrahim Hama Ahmed grew up in Qalladizah, a mountain town in the Kurdistan Region of Iraq. There was no makerspace and no electronics class, so he learned from YouTube.</p>
             <p>Later, studying Electronics and Telecommunications Engineering at the American University of Kurdistan, he kept seeing the same thing. Talented young people rebuilt existing projects, called them inventions, and were praised for it. Then AI arrived, and students could hand in whole projects they couldn’t explain.</p>

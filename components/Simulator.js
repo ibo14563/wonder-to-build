@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { img } from './A';
 
 // Three builds from the course, simplified. Move the world, and watch the code decide.
 const builds = {
@@ -7,7 +8,7 @@ const builds = {
     dare: 'Can you turn the lamp on without making it dark?',
     tab: 'Night light', session: 'Session 4', who: 'It helps anyone walking home after dark.',
     world: 'How dark is it?', lo: 'Daylight', hi: 'Night', min: 200, max: 700, start: 260, step: 5,
-    knob: 'DARK_LEVEL', k0: 450, kmin: 250, kmax: 650, kstep: 50,
+    knob: 'DARK_LEVEL', k0: 450, kmin: 150, kmax: 650, kstep: 50,
     on: (v, k) => v > k, read: (v) => `light = ${v}`,
     lines: (k) => [
       ['s', 'int light = analogRead(A0);'],
@@ -53,19 +54,18 @@ const builds = {
   },
 };
 
+// The lamp from the street scene. The sun sets behind the mountains, so it is clipped to the ridge line.
+const RIDGE = 'M0 -60H1160V196L1160 196L1140 199L1120 201L1100 200L1080 196L1060 196L1040 202L1020 208L1000 211L980 217L960 219L940 216L920 210L900 203L880 199L860 199L840 197L820 194L800 191L780 197L760 205L740 211L720 209L700 209L680 212L660 209L640 202L620 195L600 191L580 189L560 185L540 180L520 176L500 177L480 181L460 183L440 179L420 179L400 184L380 189L360 194L340 197L320 200L300 204L280 203L260 197L240 196L220 201L200 207L180 214L160 220L140 218L120 214L100 208L80 204L60 205L40 207L20 206L0 204Z';
 function Night({ v, on }) {
-  const d = (v - 200) / 500;
+  const d = Math.max(0, (v - 270) / 430);
+  const pic = (n) => ({ href: img(`street/${n}-2172.webp`), width: 2172, height: 724 });
   return (
-    <svg viewBox="0 0 560 360" aria-hidden="true">
-      <rect width="560" height="360" fill="#8CC8F2" /><rect width="560" height="360" fill="#14213D" opacity={0.05 + d * 0.95} />
-      <circle cx={110} cy={70 + d * 330} r="34" fill="#FFD23F" />
-      <g opacity={Math.max(0, d * 1.6 - 0.6)} fill="#FFFDF9"><circle cx="80" cy="60" r="3" /><circle cx="180" cy="110" r="2.5" /><circle cx="250" cy="44" r="3" /><circle cx="470" cy="70" r="2.5" /><circle cx="520" cy="130" r="3" /><path d="M486 40a24 24 0 1 0 20 38 20 20 0 0 1-20-38" /></g>
-      <path d="M0 260 90 190 170 250 280 160 400 256 470 206 560 262V360H0z" fill="#2B4A6F" />
-      <rect y="300" width="560" height="60" fill="#0F1A33" />
-      <path d="M322 306 372 128 422 306z" fill="#FFD23F" opacity={on ? 0.55 : 0} className="fade" />
-      <path d="M300 304V112a16 16 0 0 1 16-16h40" fill="none" stroke="#0C1428" strokeWidth="9" strokeLinecap="round" />
-      <rect x="346" y="92" width="52" height="16" rx="5" fill="#0C1428" /><path d="M354 108h36l-6 14h-24z" fill={on ? '#FFF1A8' : '#53607A'} className="fade" />
-      <g transform="translate(372 258)" fill="#C1121F"><circle cx="0" cy="-8" r="10" fill="#E3B58F" /><path d="M-11 6a11 11 0 0 1 22 0v24h-22z" /><path d="M-6 28v18M6 28v18" stroke="#FFFDF9" strokeWidth="6" strokeLinecap="round" /></g>
+    <svg viewBox="0 -46 1160 746" aria-hidden="true">
+      <clipPath id="ridge"><path d={RIDGE} /></clipPath>
+      <rect x="-6" y="-52" width="1172" height="66" fill="#D8F1FB" /><image {...pic('day')} />
+      <g opacity={d}><rect x="-6" y="-52" width="1172" height="66" fill="#14213D" /><image {...pic('night')} /></g>
+      <g clipPath="url(#ridge)"><circle cx={610} cy={44 + d * 330} r="46" fill="#FFD23F" /></g>
+      <image href={img('street/cone.webp')} x="180" y="280" width="380" height="412" opacity={on ? 1 : 0} className="fade" />
     </svg>
   );
 }
