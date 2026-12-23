@@ -11,7 +11,8 @@ const nextConfig = {
           return [
             { source: '/kit-shop', destination: '/course#kit', permanent: false },
             { source: '/get-involved', destination: '/join', permanent: false },
-            { source: '/donate', destination: '/support', permanent: false },
+            { source: '/support', destination: '/partners', permanent: false },
+            { source: '/donate', destination: '/partners', permanent: false },
           ];
         },
       }),

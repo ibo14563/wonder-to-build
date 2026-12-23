@@ -5,7 +5,7 @@ import { site } from '../lib/site';
 const cols = [
   ['Learn', [['/course', 'The 10-week course'], ['/programs', 'All programs'], ['/course#kit', 'What’s in the kit']]],
   ['About', [['/our-story', 'Our story'], ['/impact', 'Impact'], ['/blog', 'Blog']]],
-  ['Take part', [['/join', 'Join a course'], ['/join#parent', 'For parents'], ['/join#school', 'Bring us to your school'], ['/support', 'Support us'], ['/contact', 'Contact']]],
+  ['Take part', [['/join', 'Join a course'], ['/join#parent', 'For parents'], ['/join#school', 'Bring us to your school'], ['/partners', 'Partner with us'], ['/join#help', 'Volunteer'], ['/contact', 'Contact']]],
 ];
 
 export default function Footer() {

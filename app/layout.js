@@ -4,6 +4,16 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import { site } from '../lib/site';
+
+// Tells search engines who we are and where.
+const about = {
+  '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: site.name, url: 'https://wonder-to-build-site.vercel.app',
+  logo: 'https://wonder-to-build-site.vercel.app/brand/app-icon-navy.png',
+  description: 'Hands-on electronics and code for students aged 13 to 17 in Duhok, Kurdistan Region of Iraq.',
+  founder: { '@type': 'Person', name: 'Ibrahim Hama Ahmed' },
+  address: { '@type': 'PostalAddress', name: 'Impact Hub Duhok', addressLocality: 'Duhok', addressRegion: 'Kurdistan Region', addressCountry: 'IQ' },
+};
 
 export const metadata = {
   metadataBase: new URL('https://wonder-to-build-site.vercel.app'),
@@ -22,6 +32,7 @@ export default function RootLayout({ children }) {
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
       </body>
     </html>
   );

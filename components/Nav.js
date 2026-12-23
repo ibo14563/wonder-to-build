@@ -9,7 +9,7 @@ const links = [
   ['/programs', 'Programs'],
   ['/impact', 'Impact'],
   ['/our-story', 'Our story'],
-  ['/blog', 'Blog'],
+  ['/partners', 'Partners'],
 ];
 
 export default function Nav() {

@@ -18,6 +18,7 @@ const set = (name) => [1400, 2172, 3000].map((w) => `${img(`street/${name}-${w}.
 export default function Street() {
   const [m, setM] = useState(0);
   const [mine, setMine] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const root = useRef(null);
   const view = useRef(null);
   const raf = useRef(0);
@@ -30,16 +31,19 @@ export default function Street() {
   // Slide the clock to a time, at a readable pace.
   const run = (from, to, ms) => {
     cancelAnimationFrame(raf.current);
-    const t0 = performance.now();
+    let last = performance.now();
+    let gone = 0;
     const step = (t) => {
-      const p = Math.min(1, (t - t0) / ms);
+      gone += Math.min(100, Math.max(0, t - last)); last = t;
+      const p = Math.min(1, gone / ms);
       setM(Math.round(from + (to - from) * p));
-      if (p < 1) raf.current = requestAnimationFrame(step);
+      if (p < 1) raf.current = requestAnimationFrame(step); else setPlaying(false);
     };
     raf.current = requestAnimationFrame(step);
   };
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const take = () => { played.current = true; cancelAnimationFrame(raf.current); setMine(true); };
+  const take = () => { played.current = true; cancelAnimationFrame(raf.current); setMine(true); setPlaying(false); };
+  const evening = (from) => { played.current = true; setPlaying(true); run(from, END, ((END - from) / END) * 13000); };
   const go = (to) => { take(); if (calm()) setM(to); else run(m, to, 700); };
 
   // The first time the street comes into view, the evening plays once by itself.
@@ -47,7 +51,7 @@ export default function Street() {
     const o = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || played.current) return;
       played.current = true;
-      if (!calm()) run(0, END, 13000);
+      if (!calm()) evening(0);
     }, { threshold: 0.6 });
     o.observe(view.current);
     return () => { o.disconnect(); cancelAnimationFrame(raf.current); };
@@ -63,7 +67,7 @@ export default function Street() {
   const on = (t) => (m >= things.find((x) => x.id === t).at ? 'is-on' : '');
 
   return (
-    <section ref={root} className={`street ${dark > 0.5 ? 'is-dark' : ''}`} style={{ '--n': dark }}>
+    <section ref={root} id="street" className={`street ${dark > 0.5 ? 'is-dark' : ''}`} style={{ '--n': dark }}>
       <div className="wrap street-head">
         <div>
           <h2>One street. Five inventions.</h2>
@@ -71,6 +75,7 @@ export default function Street() {
         </div>
         <div className="street-clock">
           <label htmlFor="street-time"><b aria-hidden="true">{clock(m)}</b><i aria-hidden="true"> pm</i></label>
+          <button type="button" className="street-play" onClick={() => (playing ? take() : evening(m >= END ? 0 : m))}>{playing ? 'Pause' : m >= END ? 'Play again' : 'Play the evening'}</button>
           <input id="street-time" type="range" aria-label="Time of day" min="0" max={END} step="5" value={m} aria-valuetext={`${clock(m)} pm`} onPointerDown={take} onChange={(e) => { take(); setM(+e.target.value); }} />
           <p aria-live={mine ? 'polite' : 'off'}>{now ? <><strong>{now.name}.</strong> {now.text}</> : 'It’s still light. The lamp is waiting.'}</p>
         </div>

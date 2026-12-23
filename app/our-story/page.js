@@ -7,7 +7,7 @@ const steps = [
   ['The pilot', 'One day at Duhok British International School, with 20 students and 14 volunteers.', 1],
   ['2026', 'Ibrahim becomes a Community Engagement Exchange Fellow and founds Wonder to Build during the fellowship.', 1],
   ['November 2026', 'We meet the AUK CAPA and Impact Hub Duhok teams and shape a ten-week course together. The curriculum gets written.', 1],
-  ['Now', 'Our office is at Impact Hub Duhok. Five volunteers have joined, and we’re registering as an organization in the Kurdistan Region with the Hub’s support.', 1],
+  ['Now', 'Our office is at Impact Hub Duhok. Five volunteers have joined, and Wonder to Build is being registered as an organization in the Kurdistan Region.', 1],
   [cohort.start, 'The first full course starts at Impact Hub Duhok.', 0],
   ['After that', 'More courses, one-day workshops in schools, and teachers who can run it without us.', 0],
 ];
@@ -47,7 +47,7 @@ export default function OurStory() {
       <section className="band navy last">
         <div className="wrap split">
           <h2>Where we stand</h2>
-          <div className="read"><p>{site.status} Until that’s finished, we don’t collect donations.</p><p><A href="/support" className="link">Ways to help today</A></p></div>
+          <div className="read"><p>{site.status} Until that’s finished, we don’t collect donations.</p><p><A href="/partners" className="link">How partners help today</A></p></div>
         </div>
       </section>
     </>

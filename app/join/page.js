@@ -5,7 +5,7 @@ export const metadata = { title: 'Join', description: 'Register interest in the 
 export default function Join() {
   return (
     <section className="join">
-      {['student', 'parent', 'school', 'help', 'other'].map((i) => <span key={i} id={i} className="anchor" />)}
+      {['student', 'parent', 'school', 'help', 'partner', 'other'].map((i) => <span key={i} id={i} className="anchor" />)}
       <JoinForm />
     </section>
   );

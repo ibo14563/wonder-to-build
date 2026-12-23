@@ -5,7 +5,7 @@ export const metadata = { title: 'Impact', description: 'Small, real numbers fro
 
 const goals = [
   ['4', 'Quality education', '#C5192D', 'Practical engineering skills that sit beside the school curriculum.'],
-  ['9', 'Industry, innovation and infrastructure', '#D9480F', 'Students move from using technology to designing it.'],
+  ['9', 'Industry, innovation and infrastructure', '#B93E0A', 'Students move from using technology to designing it.'],
   ['10', 'Reduced inequalities', '#C70F5B', 'Shared kits and free simulators, so cost decides less.'],
   ['17', 'Partnerships for the goals', '#19486A', 'Schools, a university and a local innovation hub, working together.'],
 ];

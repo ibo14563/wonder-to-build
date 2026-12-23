@@ -3,14 +3,6 @@ import { cohort } from '../../lib/site';
 
 export const metadata = { title: 'Programs', description: 'A ten-week course, a one-week camp and a one-day workshop, all from the same curriculum.' };
 
-const later = [
-  ['Teacher training', 'So schools can run the course themselves.'],
-  ['Innovation Fellowship', 'Machine learning on microcontrollers, and an original project for a global goal.'],
-  ['Annual Innovation Challenge', 'One theme a year, judged on originality.'],
-  ['Maker Kits', 'Parts and a challenge to take home.'],
-  ['Future Frontiers', 'Free videos in Kurdish and English.'],
-];
-
 export default function Programs() {
   return (
     <>
@@ -24,8 +16,8 @@ export default function Programs() {
       </section>
       <section className="band">
         <div className="wrap split">
-          <div><h2>Later</h2><p className="lead">Ideas we want to build once the course is running well. None of these is open yet.</p></div>
-          <ul className="later">{later.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul>
+          <h2>Later</h2>
+          <p className="lead">Once the course is running well, we want to train teachers to run it themselves, hold a yearly invention challenge, and make free videos in Kurdish and English. None of that is open yet.</p>
         </div>
       </section>
     </>
