@@ -19,7 +19,10 @@ export default function Course() {
             <p className="lead">Students work in pairs with a real Arduino kit. For six weeks they teach a machine to light up, sense and move. Then they find a problem worth solving, and build the fix.</p>
             <div className="acts"><Link href="/join" className="btn">Join the {month} course</Link><a href="#try" className="link">Try three builds first</a></div>
           </div>
-          <Board id="final" stage={5} live label="A finished student project: the course board with every part added, and a card that says who it helps, how it works, what was tested and who helped." />
+          <figure>
+            <Board id="final" stage={5} live label="An example of a finished project: the course board with every part added, and a card that says who it helps, how it works, what was tested and who helped." />
+            <figcaption className="fine">An example of a finished project.</figcaption>
+          </figure>
         </div>
       </section>
 
