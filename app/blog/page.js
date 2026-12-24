@@ -1,17 +1,19 @@
-import A, { Scene } from '../../components/A';
-import { getAllPosts } from '../../lib/blog';
+import Link from 'next/link';
+import { getAllPosts, longDate } from '../../lib/blog';
 
-export const metadata = { title: 'Blog' };
-const pics = { 'welcome-to-wonder-to-build': 'start', 'what-we-mean-by-genuine-innovation': 'ten' };
-const date = (d) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export const metadata = { title: 'Blog', description: 'Notes from Wonder to Build on teaching, building and original work.' };
 
 export default function Blog() {
   return (
     <>
-      <section className="top soft"><div className="wrap"><h1>Notes from the bench</h1></div></section>
-      <section className="band last"><ul className="wrap posts">
-        {getAllPosts().map((p) => <li key={p.slug}><A href={`/blog/${p.slug}`}><div><h2>{p.title}</h2><p>{p.excerpt}</p><small>{p.author}, {date(p.date)}</small></div>{pics[p.slug] && <Scene name={pics[p.slug]} />}</A></li>)}
-      </ul></section>
+      <section className="top"><div className="wrap"><h1>Notes from the bench</h1></div></section>
+      <section className="section tight">
+        <div className="wrap">
+          <ul className="rows posts">
+            {getAllPosts().map((p) => <li key={p.slug}><Link href={`/blog/${p.slug}`}><h2>{p.title}</h2><div><p>{p.excerpt}</p><small>{p.author}, {longDate(p.date)}</small></div></Link></li>)}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

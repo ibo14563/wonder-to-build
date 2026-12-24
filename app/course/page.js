@@ -1,92 +1,101 @@
-import A from '../../components/A';
-import UnitArt from '../../components/UnitArt';
+import Link from 'next/link';
+import Board from '../../components/Board';
+import KitSpread from '../../components/KitSpread';
+import Simulator from '../../components/Simulator';
+import { lesson, methods, outcomes, shape, units } from '../../lib/course';
 import { cohort } from '../../lib/site';
-import { units, outcomes, session, methods, kit } from '../../lib/course';
 
-export const metadata = { title: 'The course', description: 'Ten weeks from a first LED to a public demo: what students build, how a session runs, and what’s in the kit.' };
+export const metadata = { title: 'The course', description: `Ten weeks and ${shape.lessons} lessons, from a first LED to a public demo: what students build, how a lesson runs, and what’s in the kit.` };
+
+const month = cohort.start.split(' ')[0];
 
 export default function Course() {
   return (
     <>
-      <section className="top sun">
-        <div className="wrap">
-          <h1>Ten weeks. One working invention.</h1>
-          <p className="lead">Students work in pairs with a real Arduino kit. Units 1 to 3 teach a machine to light up, sense and move. After that, they find a problem worth solving and build the fix.</p>
-          <div className="acts"><A href="/join" className="btn">Join the {cohort.start.split(' ')[0]} course</A></div>
+      <section className="top mist">
+        <div className="wrap halves">
+          <div>
+            <h1>Ten weeks. One working invention.</h1>
+            <p className="lead">Students work in pairs with a real Arduino kit. For six weeks they teach a machine to light up, sense and move. Then they find a problem worth solving, and build the fix.</p>
+            <div className="acts"><Link href="/join" className="btn">Join the {month} course</Link><a href="#try" className="link">Try three builds first</a></div>
+          </div>
+          <Board id="final" stage={5} live label="A finished student project: the course board with every part added, and a card that says who it helps, how it works, what was tested and who helped." />
         </div>
       </section>
 
-      <section className="band">
+      <section className="section">
         <div className="wrap">
-          <h2>Weeks 1 to 5: the Builder Course</h2>
-          <ol className="units">
+          <div className="head">
+            <h2>Five units, {shape.lessons} lessons</h2>
+            <p className="lead">Two lessons a week, {shape.minutes} minutes each. The first builds something new. The second makes it your own.</p>
+          </div>
+          <ol className="rows units">
             {units.map((u) => (
               <li key={u.id} id={u.id}>
-                <UnitArt id={u.id} />
+                <p className="units-when">{u.weeks}</p>
                 <div>
-                  <h3>{u.n}. {u.title}</h3>
-                  <p className="unit-q">{u.q}</p>
+                  <h3>{u.title}</h3>
+                  <p className="units-q">{u.q}</p>
+                  <p>{u.about}</p>
                 </div>
-                <div>
-                  <h4>You build</h4>
-                  <ul>{u.builds.map((b) => <li key={b}>{b}</li>)}</ul>
-                </div>
-                <div>
-                  <h4>Sessions</h4>
-                  <ul>{u.sessions.map(([n, t]) => <li key={n}>{n}. {t}</li>)}</ul>
-                  <p className="stamp">{u.stamp} stamp</p>
-                </div>
+                <ol className="lessons">{u.lessons.map((t, i) => <li key={t}><b>{(u.n - 1) * 4 + i + 1}</b>{t}</li>)}</ol>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="band blue">
-        <div className="wrap cols-2 studio">
-          <div>
-            <h2>Weeks 6 to 10: Maker Studio</h2>
-            <p className="lead">A bigger team project for a real person, students teaching younger students, and a public Maker Market at the end.</p>
+      <section className="section mist" id="try">
+        <div className="wrap">
+          <div className="head">
+            <h2>Try three of the builds</h2>
+            <p className="lead">A sensor measures something. Your code decides what happens next. Move the slider, then change the number in the code.</p>
           </div>
-          <p>We’re still writing this half with our partners, so details may change before the course starts. The first five weeks are fully written: lesson plans, slides, a student notebook and 28 code examples.</p>
+          <Simulator />
+          <p className="fine">A simulation, simplified from Lessons 7, 11 and 12. In class it’s real parts on a real board.</p>
         </div>
       </section>
 
-      <section className="band">
+      <section className="section">
         <div className="wrap">
-          <div className="head"><h2>Two hours, minute by minute</h2><p className="lead">First you predict. Then you build, test and explain.</p></div>
+          <div className="head">
+            <h2>{shape.minutes} minutes, and most of them building</h2>
+          </div>
           <ol className="clock">
-            {session.map(([m, t, d, c]) => <li key={t} className={`c-${c}`} style={{ '--m': m }}><strong>{t}</strong><span>{m} min</span><p>{d}</p></li>)}
+            {lesson.map(([m, t, d, build]) => <li key={t} className={build ? 'is-build' : ''}><span className="min">{m}</span><h3>{t}</h3><p>{d}</p></li>)}
           </ol>
         </div>
       </section>
 
-      <section className="band soft">
+      <section className="section">
         <div className="wrap split">
           <h2>What every student can do by the end</h2>
           <ul className="outcomes">{outcomes.map(([a, b]) => <li key={a}><strong>{a}</strong> {b}</li>)}</ul>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <div className="head"><h2>Why we teach it this way</h2><p className="lead">Each routine is there because research says it helps.</p></div>
-          <ul className="methods">{methods.map(([t, d, s]) => <li key={t}><h3>{t}</h3><p>{d}</p><cite>{s}</cite></li>)}</ul>
-        </div>
-      </section>
-
-      <section className="band navy" id="kit">
+      <section className="section mist" id="kit">
         <div className="wrap split">
           <div>
             <h2>One kit for every pair</h2>
             <p className="lead">Kits stay with us and are reused for every group. That keeps the course affordable to run.</p>
           </div>
-          <ul className="kit">{kit.map(([t, n]) => <li key={t}><b>{n}</b>{t}</li>)}</ul>
+          <KitSpread />
         </div>
       </section>
 
-      <section className="band sun last">
-        <div className="wrap end"><h2>No experience needed. Just a question.</h2><A href="/join" className="btn">Join the {cohort.start.split(' ')[0]} course</A></div>
+      <section className="section">
+        <div className="wrap split">
+          <div>
+            <h2>Why we teach it this way</h2>
+            <p className="lead">Each routine is there because research says it helps.</p>
+          </div>
+          <ul className="methods">{methods.map(([t, d, s]) => <li key={t}><h3>{t}</h3><p>{d}</p><cite>{s}</cite></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section mist">
+        <div className="wrap end"><h2>No experience needed. Just a question.</h2><Link href="/join" className="btn">Join the {month} course</Link></div>
       </section>
     </>
   );

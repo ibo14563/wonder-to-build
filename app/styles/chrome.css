@@ -1,0 +1,56 @@
+/* Logo, navigation and footer */
+.mark { flex: none; overflow: visible; }
+.mark-w { stroke: var(--white); }
+.mark-led { fill: #ff4b4b; transition: fill 0.2s; }
+.logo { display: inline-flex; align-items: center; gap: 11px; color: var(--white); }
+.logo-word { font: 600 1.25rem/1 var(--head); letter-spacing: -0.02em; white-space: nowrap; }
+/* The dot of the i is the LED: the letter is painted red above, white below. */
+.logo-i { --led: #ff4b4b; background: linear-gradient(var(--led) 33%, var(--white) 33%); background-clip: text; color: transparent; }
+
+/* Light the circuit and the logo lights up too */
+[data-lit] .nav .mark-led { fill: var(--power); }
+[data-lit] .nav .logo-i { --led: var(--power); }
+
+.nav { position: sticky; top: 0; z-index: 20; background: var(--navy); color: var(--white); }
+.nav a { text-decoration: none; }
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--nav); }
+.nav-row > a { display: flex; }
+.nav nav { display: flex; align-items: center; gap: clamp(14px, 2.3vw, 34px); font: 400 1.0625rem/1 var(--head); }
+.nav nav a:not(.btn) {
+  padding: 14px 0;
+  color: var(--pale);
+  background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 6px) / 0 2px no-repeat;
+  transition: background-size 0.25s var(--ease), color 0.2s;
+}
+.nav nav a:not(.btn):is(:hover, [aria-current]) { color: var(--white); background-size: 100% 2px; }
+.nav-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--navy-2);
+  color: var(--white);
+  font: 500 1rem var(--head);
+  cursor: pointer;
+}
+@media (max-width: 859px) {
+  .nav-row { flex-wrap: wrap; }
+  .nav-toggle { display: block; }
+  .nav nav { display: none; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 24px; font-size: 1.375rem; }
+  .nav nav a:not(.btn) { padding: 17px 0; border-top: 1px solid var(--line-dark); background: none; }
+  .nav.is-open nav { display: flex; }
+  .nav nav .btn { min-height: 52px; margin-top: 14px; font-size: 1.125rem; }
+}
+
+.footer { padding-block: clamp(56px, 7vw, 96px) 36px; background: var(--navy); color: var(--pale); }
+.footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+.footer-say { grid-column: 1 / -1; }
+.footer-say { display: grid; gap: 22px; align-content: start; }
+.footer-say p { max-width: 13em; color: var(--white); font: 500 clamp(1.375rem, 2.1vw, 1.75rem)/1.25 var(--head); letter-spacing: -0.015em; }
+.footer h2 { margin-bottom: 8px; color: var(--white); font-size: 1.0625rem; letter-spacing: 0; }
+.footer li a { display: inline-block; padding: 7px 0; text-decoration: none; }
+.footer li a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 48px; margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: var(--small); }
+@media (min-width: 700px) { .footer-top { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .footer-top { grid-template-columns: 2.2fr 1fr 1fr 1.2fr; } .footer-say { grid-column: auto; } }

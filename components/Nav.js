@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import A from './A';
+import Link from 'next/link';
 import Logo from './Logo';
 
 const links = [
@@ -13,26 +13,28 @@ const links = [
 ];
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
-  const path = (usePathname() || '').replace(/\.html$/, '');
-  const on = (h) => path.endsWith(h) || path.includes(`${h}/`);
+  const path = usePathname();
+  // The phone menu belongs to the page it was opened on, so changing page closes it.
+  const [openOn, setOpenOn] = useState(null);
+  const open = openOn === path;
+  const close = () => setOpenOn(null);
+  const isHere = (to) => path === to || path.startsWith(`${to}/`);
 
-  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    if (!open) return;
-    const esc = (e) => e.key === 'Escape' && setOpen(false);
-    addEventListener('keydown', esc);
-    return () => removeEventListener('keydown', esc);
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpenOn(null);
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
   }, [open]);
 
   return (
-    <header className={`nav ${open ? 'is-open' : ''}`}>
+    <header className={`nav on-navy ${open ? 'is-open' : ''}`}>
       <div className="wrap nav-row">
-        <A href="/" aria-label="Wonder to Build, home"><Logo /></A>
-        <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <Link href="/" onClick={close}><Logo /></Link>
+        <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpenOn(open ? null : path)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="menu" aria-label="Main">
-          {links.map(([h, l]) => <A key={h} href={h} aria-current={on(h) ? 'page' : undefined}>{l}</A>)}
-          <A href="/join" className="btn btn-small">Join</A>
+          {links.map(([to, label]) => <Link key={to} href={to} onClick={close} aria-current={isHere(to) ? 'page' : undefined}>{label}</Link>)}
+          <Link href="/join" className="btn btn-small" onClick={close}>Join</Link>
         </nav>
       </div>
     </header>

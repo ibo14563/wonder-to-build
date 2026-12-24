@@ -1,30 +1,32 @@
-import A, { img, Scene } from '../../components/A';
-import { site, cohort } from '../../lib/site';
+import Link from 'next/link';
+import Photo from '../../components/Photo';
+import { cohort, site } from '../../lib/site';
 
 export const metadata = { title: 'Our story', description: 'How a student from Qalladizah started a place for teenagers in Kurdistan to build original things.' };
 
 const steps = [
-  ['The pilot', 'One day at Duhok British International School, with 20 students and 14 volunteers.', 1],
-  ['2026', 'Ibrahim becomes a Community Engagement Exchange Fellow and founds Wonder to Build during the fellowship.', 1],
-  ['November 2026', 'We meet the AUK CAPA and Impact Hub Duhok teams and shape a ten-week course together. The curriculum gets written.', 1],
-  ['Now', 'Our office is at Impact Hub Duhok. Five volunteers have joined, and Wonder to Build is being registered as an organization in the Kurdistan Region.', 1],
-  [cohort.start, 'The first full course starts at Impact Hub Duhok.', 0],
-  ['After that', 'More courses, one-day workshops in schools, and teachers who can run it without us.', 0],
+  ['The pilot', 'One day at Duhok British International School, with 20 students and 14 volunteers.', true],
+  ['2026', 'Ibrahim becomes a Community Engagement Exchange Fellow and founds Wonder to Build during the fellowship.', true],
+  ['November 2026', 'We meet the AUK CAPA and Impact Hub Duhok teams and shape a ten-week course together. The curriculum gets written.', true],
+  ['Now', 'Our office is at Impact Hub Duhok. Five volunteers have joined, and Wonder to Build is being registered as an organization in the Kurdistan Region.', true],
+  [cohort.start, 'The first full course starts at Impact Hub Duhok.'],
+  ['After that', 'More courses, one-day workshops in schools, and teachers who can run it without us.'],
 ];
 
 export default function OurStory() {
   return (
     <>
-      <section className="top red story-top">
-        <div className="wrap split">
+      <section className="top on-navy">
+        <div className="wrap halves">
           <div><h1>It started with a question nobody was asking.</h1><p className="lead">Did you design this, or did you copy it?</p></div>
-          <img src={img('founder-lab.jpg')} alt="Ibrahim Hama Ahmed working on a circuit in a university lab" width="1024" height="683" />
+          <Photo name="founder-lab" alt="Ibrahim Hama Ahmed working on a circuit in a university lab" eager />
         </div>
       </section>
-      <section className="band">
+
+      <section className="section">
         <div className="wrap split">
-          <div><h2>Ibrahim’s story</h2><Scene name="start" className="under" alt="A boy in a mountain town at night, learning to light an LED from a video" /></div>
-          <div className="read">
+          <h2>Ibrahim’s story</h2>
+          <div className="prose-text">
             <p>Ibrahim Hama Ahmed grew up in Qalladizah, a mountain town in the Kurdistan Region of Iraq. There was no makerspace and no electronics class, so he learned from YouTube.</p>
             <p>Later, studying Electronics and Telecommunications Engineering at the American University of Kurdistan, he kept seeing the same thing. Talented young people rebuilt existing projects, called them inventions, and were praised for it. Then AI arrived, and students could hand in whole projects they couldn’t explain.</p>
             <p>It was never about talent. Nobody had shown them what original work looks like, or given them a way to get there.</p>
@@ -32,22 +34,30 @@ export default function OurStory() {
           </div>
         </div>
       </section>
-      <section className="band sun">
-        <div className="wrap cols-2 mv">
-          <div><h2>What we do</h2><p className="lead">Give teenagers the tools, the method and the confidence to make something that’s truly theirs.</p></div>
-          <div><h2>What we want</h2><p className="lead">A generation in Kurdistan known for what it creates, not what it copies.</p></div>
+
+      <section className="section mist">
+        <div className="wrap halves">
+          <Photo name="hero-teaching" alt="Ibrahim explains an idea with his hands while students and teachers listen" caption="Teaching at the pilot." />
+          <div className="proof-text">
+            <h2>What we do</h2>
+            <p>Give teenagers the tools, the method and the confidence to make something that’s truly theirs.</p>
+            <h2 className="after">What we want</h2>
+            <p>A generation in Kurdistan known for what it creates, not what it copies.</p>
+          </div>
         </div>
       </section>
-      <section className="band">
+
+      <section className="section">
         <div className="wrap split">
           <h2>So far, and next</h2>
-          <ol className="steps">{steps.map(([w, t, d]) => <li key={w} className={d ? 'done' : ''}><strong>{w}</strong><p>{t}</p></li>)}</ol>
+          <ol className="steps">{steps.map(([w, t, done]) => <li key={w} className={done ? 'done' : ''}><strong>{w}</strong><p>{t}</p></li>)}</ol>
         </div>
       </section>
-      <section className="band navy last">
+
+      <section className="section mist">
         <div className="wrap split">
           <h2>Where we stand</h2>
-          <div className="read"><p>{site.status} Until that’s finished, we don’t collect donations.</p><p><A href="/partners" className="link">How partners help today</A></p></div>
+          <div className="prose-text"><p>{site.status} Until that’s finished, we don’t collect donations.</p><p><Link href="/partners" className="link">How partners help today</Link></p></div>
         </div>
       </section>
     </>

@@ -1,6 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { img } from './A';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 // One evening on a street in Duhok, from 4 pm to 10 pm. `at` is minutes after 4 pm.
 // `x` is where the invention stands in the picture (0 to 2172), `box` is its circuit board.
@@ -12,8 +11,9 @@ const things = [
   { id: 'tank', at: 325, x: 1880, box: [1846, 317, 56, 43], name: 'Water tank', text: 'It shows how full it is, so nobody climbs up to check.' },
 ];
 const END = 360;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock = (m) => `${4 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
-const set = (name) => [1400, 2172, 3000].map((w) => `${img(`street/${name}-${w}.webp`)} ${w}w`).join(', ');
+const set = (name) => [1400, 2172, 3000].map((w) => `/images/street/${name}-${w}.webp ${w}w`).join(', ');
 
 export default function Street() {
   const [m, setM] = useState(0);
@@ -27,9 +27,10 @@ export default function Street() {
   const dark = Math.max(0, Math.min(1, (m - 25) / 70));
   const now = [...things].reverse().find((t) => m >= t.at);
   const id = now?.id;
+  const x = now?.x;
 
   // Slide the clock to a time, at a readable pace.
-  const run = (from, to, ms) => {
+  const run = useCallback((from, to, ms) => {
     cancelAnimationFrame(raf.current);
     let last = performance.now();
     let gone = 0;
@@ -40,10 +41,9 @@ export default function Street() {
       if (p < 1) raf.current = requestAnimationFrame(step); else setPlaying(false);
     };
     raf.current = requestAnimationFrame(step);
-  };
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
   const take = () => { played.current = true; cancelAnimationFrame(raf.current); setMine(true); setPlaying(false); };
-  const evening = (from) => { played.current = true; setPlaying(true); run(from, END, ((END - from) / END) * 13000); };
+  const evening = useCallback((from) => { played.current = true; setPlaying(true); run(from, END, ((END - from) / END) * 13000); }, [run]);
   const go = (to) => { take(); if (calm()) setM(to); else run(m, to, 700); };
 
   // The first time the street comes into view, the evening plays once by itself.
@@ -55,14 +55,14 @@ export default function Street() {
     }, { threshold: 0.6 });
     o.observe(view.current);
     return () => { o.disconnect(); cancelAnimationFrame(raf.current); };
-  }, []);
+  }, [evening]);
 
   // On a phone the street is wider than the screen, so follow the action.
   useEffect(() => {
     const v = view.current;
-    if (!now || v.scrollWidth <= v.clientWidth) return;
-    v.scrollTo({ left: (now.x / 2172) * v.scrollWidth - v.clientWidth / 2, behavior: calm() ? 'auto' : 'smooth' });
-  }, [id]);
+    if (!x || v.scrollWidth <= v.clientWidth) return;
+    v.scrollTo({ left: (x / 2172) * v.scrollWidth - v.clientWidth / 2, behavior: calm() ? 'auto' : 'smooth' });
+  }, [x]);
 
   const on = (t) => (m >= things.find((x) => x.id === t).at ? 'is-on' : '');
 
@@ -82,9 +82,9 @@ export default function Street() {
       </div>
       <div className="street-view" ref={view}>
         <div className="street-in" role="img" aria-label="A street in Duhok with a bakery, a tea stall and mountains behind. Young people have built a street lamp, a smart bin, a parking sensor, a crossing light and a water tank gauge.">
-          <img src={img('street/day-2172.webp')} srcSet={set('day')} sizes="(max-width: 760px) 1080px, 100vw" alt="" width="2172" height="724" loading="lazy" />
-          <img className="street-night" src={img('street/night-2172.webp')} srcSet={set('night')} sizes="(max-width: 760px) 1080px, 100vw" alt="" width="2172" height="724" loading="lazy" />
-          <img className={`street-cone ${on('lamp')}`} src={img('street/cone.webp')} alt="" width="760" height="824" loading="lazy" />
+          <img src="/images/street/day-2172.webp" srcSet={set('day')} sizes="(max-width: 760px) 1080px, 100vw" alt="" width="2172" height="724" loading="lazy" />
+          <img className="street-night" src="/images/street/night-2172.webp" srcSet={set('night')} sizes="(max-width: 760px) 1080px, 100vw" alt="" width="2172" height="724" loading="lazy" />
+          <img className={`street-cone ${on('lamp')}`} src="/images/street/cone.webp" alt="" width="760" height="824" loading="lazy" />
           <svg viewBox="0 0 2172 724" aria-hidden="true">
             <circle className={`lit ${on('bin')}`} cx="627" cy="634.5" r="5.5" fill="#3CFA55" />
             <g className={`lit ${on('park')}`}>
@@ -94,6 +94,7 @@ export default function Street() {
             </g>
             <circle className={`lit ${on('cross')}`} cx="1397" cy="361.2" r="16.5" fill="#3CFA55" />
             <g fill="#4DA3FF">{[351.5, 321, 290.2, 259.4].map((y, i) => <circle key={y} className={`lit ${on('tank')}`} style={{ transitionDelay: m >= 325 ? `${i * 160}ms` : '0ms' }} cx="1814.6" cy={y} r="12" />)}</g>
+            <g className="steam" fill="none" stroke="#fff" strokeLinecap="round"><path d="M1938 500q-9-11 0-22t0-22" /><path d="M1938 500q10-12 2-24t3-22" /><path d="M1938 500q-6-10 2-20t-4-24" /></g>
             {now && <rect key={id} className="here" x={now.box[0]} y={now.box[1]} width={now.box[2]} height={now.box[3]} rx="10" />}
           </svg>
         </div>

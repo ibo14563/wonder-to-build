@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Scene } from './A';
 import { site } from '../lib/site';
 import { visitors } from '../lib/join';
 
@@ -15,11 +14,15 @@ export default function JoinForm({ start = 'student' }) {
   const k = kinds[kind];
   const set = (e) => setF({ ...f, [e.target.name]: e.target.value });
 
+  // Links like /join#parent open the right form, also when you are already on this page.
   useEffect(() => {
-    const read = () => { const h = location.hash.slice(1); if (kinds[h]) setKind(h); };
-    read();
-    addEventListener('hashchange', read);
-    return () => removeEventListener('hashchange', read);
+    const show = (hash) => { const id = hash.slice(1); if (kinds[id]) { setKind(id); setState(''); } };
+    const onHash = () => show(location.hash);
+    const onClick = (e) => { const link = e.target.closest?.('a[href*="/join#"]'); if (link) show(link.hash); };
+    onHash();
+    addEventListener('hashchange', onHash);
+    document.addEventListener('click', onClick);
+    return () => { removeEventListener('hashchange', onHash); document.removeEventListener('click', onClick); };
   }, []);
 
   const send = async (e) => {
@@ -42,12 +45,11 @@ export default function JoinForm({ start = 'student' }) {
 
   return (
     <div className="wrap split">
-    <div className="desk">
+      <div className="desk">
       <h1>{k.title}</h1>
       <p className="lead">{k.lead}</p>
-      <dl className="facts">{k.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <dl className="facts rows">{k.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       {site.email && <p className="fine">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>}
-      <Scene key={k.pic} name={k.pic} className="desk-pic" />
     </div>
     <form className="form" onSubmit={send} noValidate>
       <fieldset>

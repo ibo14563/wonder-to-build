@@ -12,7 +12,7 @@ export default function Logo({ size = 38 }) {
   return (
     <span className="logo">
       <Mark size={size} />
-      <span className="logo-word">Wonder to Bu<span className="logo-i">ı</span>ld</span>
+      <span className="logo-word">Wonder to Bu<span className="logo-i">i</span>ld</span>
     </span>
   );
 }

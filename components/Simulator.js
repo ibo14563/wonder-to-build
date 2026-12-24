@@ -1,12 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { img } from './A';
 
 // Three builds from the course, simplified. Move the world, and watch the code decide.
 const builds = {
   night: {
     dare: 'Can you turn the lamp on without making it dark?',
-    tab: 'Night light', session: 'Session 4', who: 'It helps anyone walking home after dark.',
+    tab: 'Night light', session: 'Lesson 7', who: 'It helps anyone walking home after dark.',
     world: 'How dark is it?', lo: 'Daylight', hi: 'Night', min: 200, max: 700, start: 260, step: 5,
     knob: 'DARK_LEVEL', k0: 450, kmin: 150, kmax: 650, kstep: 50,
     on: (v, k) => v > k, read: (v) => `light = ${v}`,
@@ -22,7 +21,7 @@ const builds = {
   },
   park: {
     dare: 'Can you make it warn the driver sooner?',
-    tab: 'Parking sensor', session: 'Session 6', who: 'It helps a driver who can’t see the wall.',
+    tab: 'Parking sensor', session: 'Lesson 11', who: 'It helps a driver who can’t see the wall.',
     world: 'How far is the wall?', lo: '60 cm', hi: '5 cm', min: -60, max: -5, start: -48, step: 1,
     knob: 'TOO_CLOSE', k0: 20, kmin: 10, kmax: 40, kstep: 5,
     on: (v, k) => -v < k, read: (v) => `distance = ${-v} cm`,
@@ -38,7 +37,7 @@ const builds = {
   },
   bin: {
     dare: 'Does this bin know what a hand is?',
-    tab: 'Smart bin lid', session: 'Session 6', who: 'It helps anyone with full or messy hands.',
+    tab: 'Smart bin lid', session: 'Lesson 12', who: 'It helps anyone with full or messy hands.',
     world: 'How close is it?', lo: 'Far', hi: 'Near', min: -40, max: -3, start: -34, step: 1,
     knob: 'WAVE', k0: 15, kmin: 5, kmax: 30, kstep: 5,
     on: (v, k) => -v < k, read: (v) => `distance = ${-v} cm`,
@@ -58,20 +57,20 @@ const builds = {
 const RIDGE = 'M0 -60H1160V196L1160 196L1140 199L1120 201L1100 200L1080 196L1060 196L1040 202L1020 208L1000 211L980 217L960 219L940 216L920 210L900 203L880 199L860 199L840 197L820 194L800 191L780 197L760 205L740 211L720 209L700 209L680 212L660 209L640 202L620 195L600 191L580 189L560 185L540 180L520 176L500 177L480 181L460 183L440 179L420 179L400 184L380 189L360 194L340 197L320 200L300 204L280 203L260 197L240 196L220 201L200 207L180 214L160 220L140 218L120 214L100 208L80 204L60 205L40 207L20 206L0 204Z';
 function Night({ v, on }) {
   const d = Math.max(0, (v - 270) / 430);
-  const pic = (n) => ({ href: img(`street/${n}-2172.webp`), width: 2172, height: 724 });
+  const pic = (n) => ({ href: `/images/street/${n}-2172.webp`, width: 2172, height: 724 });
   return (
     <svg viewBox="0 -46 1160 746" aria-hidden="true">
       <clipPath id="ridge"><path d={RIDGE} /></clipPath>
       <rect x="-6" y="-52" width="1172" height="66" fill="#D8F1FB" /><image {...pic('day')} />
       <g opacity={d}><rect x="-6" y="-52" width="1172" height="66" fill="#14213D" /><image {...pic('night')} /></g>
       <g clipPath="url(#ridge)"><circle cx={610} cy={44 + d * 330} r="46" fill="#FFD23F" /></g>
-      <image href={img('street/cone.webp')} x="180" y="280" width="380" height="412" opacity={on ? 1 : 0} className="fade" />
+      <image href="/images/street/cone.webp" x="180" y="280" width="380" height="412" opacity={on ? 1 : 0} className="fade" />
     </svg>
   );
 }
 // The moving pieces. Each keeps the size it was drawn at, so one scale places it.
-const Piece = ({ n, w, h, ...rest }) => <image href={img(`demo/${n}.webp`)} width={w} height={h} {...rest} />;
-const Hills = () => <><rect x="-8" y="-8" width="1136" height="736" fill="#D8F1FB" /><svg width="1120" height="378" viewBox="430 -112 1120 378"><image href={img('street/day-2172.webp')} width="2172" height="724" /></svg><rect x="-8" y="374" width="1136" height="246" fill="#FDEDD8" /><rect x="-8" y="374" width="1136" height="14" fill="#F2D9B4" /></>;
+const Piece = ({ n, w, h, ...rest }) => <image href={`/images/demo/${n}.webp`} width={w} height={h} {...rest} />;
+const Hills = () => <><rect x="-8" y="-8" width="1136" height="736" fill="#D8F1FB" /><svg width="1120" height="378" viewBox="430 -112 1120 378"><image href="/images/street/day-2172.webp" width="2172" height="724" /></svg><rect x="-8" y="374" width="1136" height="246" fill="#FDEDD8" /><rect x="-8" y="374" width="1136" height="14" fill="#F2D9B4" /></>;
 
 function Park({ v, on }) {
   const back = 800 - -v * 4.3;
@@ -101,7 +100,7 @@ function Bin({ v, on, thing }) {
     </svg>
   );
 }
-const Scene = { night: Night, park: Park, bin: Bin };
+const worlds = { night: Night, park: Park, bin: Bin };
 
 export default function Simulator() {
   const [id, setId] = useState('night');
@@ -114,15 +113,16 @@ export default function Simulator() {
   const v = vals[id];
   const k = knobs[id];
   const on = b.on(v, k);
-  const S = Scene[id];
+  const World = worlds[id];
   const nudge = (d) => { setKnobs({ ...knobs, [id]: Math.max(b.kmin, Math.min(b.kmax, k + d * b.kstep)) }); };
   const move = (n) => { cancelAnimationFrame(raf.current); setVals((o) => ({ ...o, [id]: n })); };
   // Send the chosen object toward the bin.
   const bring = (t) => {
     setThing(t); cancelAnimationFrame(raf.current);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setVals((o) => ({ ...o, bin: -8 })); return; }
-    const t0 = performance.now();
+    let t0;
     const step = (now) => {
+      t0 ??= now;
       const p = Math.min(1, (now - t0) / 1300);
       setVals((o) => ({ ...o, bin: Math.round(-40 + 32 * (1 - (1 - p) ** 2)) }));
       if (p < 1) raf.current = requestAnimationFrame(step);
@@ -139,7 +139,7 @@ export default function Simulator() {
         ))}
       </div>
       <div className="sim-world">
-        <S v={v} on={on} thing={thing} />
+        <World v={v} on={on} thing={thing} />
         <div className="sim-slide">
           <p className="dare">{b.dare}</p>
           {id === 'bin' && (

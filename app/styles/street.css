@@ -1,0 +1,83 @@
+/* One evening on a street in Duhok: day and night pictures stacked, lights drawn on top */
+.street { --track: #6f9cc2; position: relative; isolation: isolate; overflow: hidden; background: #d8f1fb; color: var(--navy); }
+.street::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--navy); opacity: var(--n); }
+.street :is(h2, .lead, .street-clock) { color: inherit; }
+.street-head { transition: color 0.3s; }
+.street.is-dark .street-head { color: var(--white); }
+
+.street-head { position: relative; z-index: 1; display: grid; gap: 20px 64px; padding-top: clamp(56px, 6vw, 96px); padding-bottom: 8px; }
+.street-head .lead { margin-top: 14px; }
+.street-clock { position: relative; }
+.street-clock label { font: 600 clamp(2.25rem, 3.4vw, 3rem)/1 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
+.street-clock i { font-size: 0.5em; font-style: normal; font-weight: 500; }
+.street-clock p { min-height: 3.2em; }
+.street-play {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--navy);
+  color: var(--white);
+  font: 500 1rem/1.2 var(--head);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.street-play:hover { background: var(--navy-2); }
+.is-dark .street-play { background: var(--white); color: var(--navy); }
+.is-dark .street-play:hover { background: var(--pale); }
+
+.street-view { overflow-x: auto; scrollbar-width: none; }
+.street-view::-webkit-scrollbar { display: none; }
+.street-in { position: relative; width: 100%; aspect-ratio: 3; }
+.street-in > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.street-in > .street-night { opacity: var(--n); }
+.street-in > .street-cone { inset: 38.674% auto auto 8.2873%; width: 17.4954%; height: 56.9061%; opacity: 0; transition: opacity 0.12s; }
+.street-in > .street-cone.is-on { opacity: 1; animation: flick 0.5s steps(1); }
+@keyframes flick { 0% { opacity: 1; } 20% { opacity: 0; } 45% { opacity: 1; } 60% { opacity: 0.2; } 75% { opacity: 1; } }
+
+.lit { opacity: 0; transition: opacity 0.15s; }
+.lit.is-on { opacity: 1; }
+.pings path { animation: wave 1.4s infinite; }
+.pings path:nth-child(2) { animation-delay: 0.15s; }
+.pings path:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wave { 0%, 65% { opacity: 1; } 78%, 88% { opacity: 0.2; } }
+/* The kettle is on */
+.steam path { stroke-width: 7; stroke-dasharray: 16 60; stroke-dashoffset: 18; opacity: 0; filter: blur(2.5px); animation: steam 4.5s linear infinite; }
+.steam path:nth-child(2) { animation-delay: -1.5s; }
+.steam path:nth-child(3) { animation-delay: -3s; }
+@keyframes steam { 0% { stroke-dashoffset: 14; opacity: 0; } 20% { opacity: 0.85; } 100% { stroke-dashoffset: -38; stroke-width: 15; opacity: 0; } }
+.here { fill: none; stroke: var(--white); stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: here 0.5s var(--ease) both; }
+@keyframes here { from { transform: scale(1.8); opacity: 0; } }
+
+.street-list { padding-block: 8px; background: var(--deep); }
+.street-list .wrap { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 44px); }
+.street-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: linear-gradient(var(--white), var(--white)) 0 calc(100% - 6px) / 0 2px no-repeat;
+  color: var(--pale);
+  font: 400 1.0625rem/1.2 var(--head);
+  cursor: pointer;
+  transition: background-size 0.25s var(--ease), color 0.2s;
+}
+.street-list button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #48608f; transition: background-color 0.2s; }
+.street-list .is-on::before { background: #3cfa55; }
+.street-list button:is(:hover, [aria-pressed='true']) { color: var(--white); }
+.street-list [aria-pressed='true'] { background-size: 100% 2px; }
+
+@media (min-width: 900px) { .street-head { grid-template-columns: 1.1fr 1fr; align-items: end; } }
+@media (max-width: 760px) { .street-in { width: 1080px; } }
+@media (min-width: 1000px) and (max-height: 800px) {
+  .street-head { align-items: start; padding-top: 26px; padding-bottom: 0; }
+  .street-head h2, .street-clock label { font-size: 2rem; }
+  .street-head .lead { margin-top: 8px; font-size: 1.125rem; }
+  .street-clock p { min-height: 1.6em; }
+  .street-view { margin-top: -14px; }
+}

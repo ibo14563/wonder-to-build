@@ -1,0 +1,48 @@
+/* Page structure shared by every page */
+.wrap { width: 100%; max-width: 1312px; margin-inline: auto; padding-inline: var(--side); }
+.section { padding-block: var(--section); }
+.section + .section:not(.mist, .on-navy) { padding-top: 0; }
+.mist + .section:not(.mist, .on-navy), .on-navy + .section:not(.mist, .on-navy) { padding-top: var(--section); }
+
+.mist { background: var(--mist); }
+.on-navy { background: var(--navy); color: var(--pale); }
+.on-navy :is(h1, h2, h3) { color: var(--white); }
+
+.head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
+
+/* A heading on the left, the content on the right */
+.split { display: grid; gap: 28px var(--gap); align-items: start; }
+.halves { display: grid; gap: 32px var(--gap); align-items: center; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 4fr 7fr; }
+  .halves { grid-template-columns: 1fr 1fr; }
+  .halves.wide-photo { grid-template-columns: 7fr 5fr; }
+}
+.split > div > .lead, .halves > div > .lead { margin-top: 18px; }
+
+/* The top of an inner page */
+.top { padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); }
+.top h1 { max-width: 13em; }
+.top .lead { margin-top: 22px; }
+.top .halves h1 { font-size: clamp(2.375rem, 4.3vw, 3.875rem); }
+
+/* Rows divided by hairlines */
+.rows { border-bottom: 1px solid var(--line); }
+.rows > li, .rows > div { border-top: 1px solid var(--line); padding-block: 22px; }
+.rows h3 { margin-bottom: 6px; }
+.on-navy .rows, .on-navy .rows > * { border-color: var(--line-dark); }
+
+.facts > div { display: grid; grid-template-columns: minmax(7.5em, 1fr) 2.4fr; gap: 4px 20px; padding-block: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { color: var(--navy); font-weight: 600; }
+
+/* Photos are real, so they stay plain: no tilt, no filter, no frame */
+.photo img { width: 100%; border-radius: var(--r-photo); }
+.photo figcaption { margin-top: 10px; color: var(--muted); font-size: var(--small); }
+.on-navy .photo figcaption { color: var(--pale); }
+
+/* The closing line of a page */
+.end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.end h2 { max-width: 18em; }
+
+.section.tight { padding-top: 0; }

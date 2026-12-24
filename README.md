@@ -1,27 +1,44 @@
 # Wonder to Build
 
-The website for Wonder to Build: hands-on electronics and code for teenagers, based at Impact Hub Duhok. Next.js, plain CSS, no UI libraries.
+The website for Wonder to Build: hands-on electronics and code for teenagers, based at Impact Hub Duhok.
+Built with Next.js and plain CSS. No UI library.
 
-## Change things in one place
+## Change the content
 
-| File | What it holds |
+| To change | Edit |
 |---|---|
-| `lib/site.js` | Contact email, form service, legal status sentence, next course (date, place, ages), pilot numbers |
-| `lib/course.js` | Units, sessions, session timing, methods, kit list |
-| `content/blog/*.md` | Blog posts |
-| `app/globals.css` | Colours and type at the top; they match the course design system |
+| Contact email, form service, legal status, next course (date, place, ages) | `lib/site.js` |
+| Units, lessons, lesson timing, teaching methods | `lib/course.js` |
+| Join page (what each visitor sees) and parents' questions | `lib/join.js` |
+| Blog posts | `content/blog/*.md` |
+| Photos | add the original to `photos-original/`, then run `python scripts/photos.py` |
 
 **Before launch:** set `email` or `formEndpoint` in `lib/site.js`. Until then the forms tell visitors that messages aren't open.
 
-## Logo
+## Design rules
 
-Two jumper wires make a W and hold up an LED. Files are in `public/brand/`. Keep the LED red (`#FF4B4B` on navy, `#C1121F` on light); it is the only part that changes colour.
+- **Yellow means the power is on.** It appears on lit LEDs, live wires and the button that plugs one in. Nowhere else.
+- **Red is for actions** (buttons, links, sliders) and the LED in the logo.
+- **Circuits are drawn accurately.** `components/Kit.js` holds every part at one scale, and `components/Board.js` wires them on the course's own pin map (LEDs 12/11/10, lamp 5, button 2, light sensor A0, buzzer 8, servo 9, distance sensor 7 and 6).
+- **Photos are real** and never edited beyond resizing. Characters appear in one place: the street.
+- Colors, type sizes and spacing are in `app/styles/tokens.css`.
+
+## Where things are
+
+```
+app/            pages, and app/styles for the CSS (one file per part of the site)
+components/     Kit, Board and Wire drawings, the hero, the street, the simulator, the passport
+lib/            content, plus rope.js: the physics of the hero wire
+public/         pictures and logo files
+```
 
 ## Run it
 
 ```
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run lint    # must be clean before you push
+npm run build
 ```
 
-Vercel deploys every push. `NEXT_PUBLIC_PREVIEW=1 npx next build` makes an offline copy in `.next-preview`.
+Vercel builds every push. `main` is the public site; other branches get a private preview link.

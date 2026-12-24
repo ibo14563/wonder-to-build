@@ -1,0 +1,51 @@
+/* Design tokens.
+   Yellow means one thing on this site: the power is on.
+   Red is for actions. Everything else stays quiet so the circuits can be the color. */
+:root {
+  --white: #fff;
+  --mist: #f1f4f9;
+  --line: #d9dfea;
+  --line-dark: #33446a;
+
+  --navy: #14213d;
+  --navy-2: #1f3056;
+  --deep: #0b1222;
+  --ink: #2a3650;
+  --muted: #56627a;
+  --pale: #c6d0e2; /* body text on navy */
+
+  --red: #c1121f;
+  --red-dark: #9c0d18;
+  --power: #ffd23f;
+  --blue: #2459c4;
+  --green: #1f7a37;
+
+  --head: 'Rubik Variable', Arial, sans-serif;
+  --body: 'Nunito Sans Variable', Arial, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --h1: clamp(2.5rem, 5.2vw, 4.75rem);
+  --h2: clamp(1.875rem, 3.3vw, 2.875rem);
+  --h3: clamp(1.25rem, 1.6vw, 1.4375rem);
+  --lead: clamp(1.125rem, 1.35vw, 1.25rem);
+  --small: 0.9375rem;
+
+  --side: clamp(20px, 5vw, 64px);
+  --gap: clamp(32px, 6vw, 96px);
+  --section: clamp(72px, 9vw, 132px);
+  --nav: 72px;
+
+  --r-photo: 4px;
+  --r-control: 8px;
+  --r-panel: 12px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* Short laptop screens get tighter sections, so a whole idea fits in view */
+@media (min-width: 1000px) and (max-height: 800px) {
+  :root { --section: 84px; }
+}
+@media (max-width: 859px) {
+  :root { --nav: 64px; }
+}

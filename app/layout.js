@@ -1,7 +1,7 @@
 import '@fontsource-variable/rubik';
 import '@fontsource-variable/nunito-sans';
 import '@fontsource-variable/jetbrains-mono';
-import './globals.css';
+import './styles/index.css';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import { site } from '../lib/site';
@@ -26,7 +26,7 @@ export const viewport = { themeColor: '#14213D' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Nav />

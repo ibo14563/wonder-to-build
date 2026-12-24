@@ -1,103 +1,100 @@
-import A, { img, Scene } from '../components/A';
+import Link from 'next/link';
+import CourseBoard from '../components/CourseBoard';
 import LoopHero from '../components/LoopHero';
-import Street from '../components/Street';
 import Passport from '../components/Passport';
-import Simulator from '../components/Simulator';
-import CoursePath from '../components/CoursePath';
-import { cohort, pilot } from '../lib/site';
+import Photo from '../components/Photo';
+import Street from '../components/Street';
+import { shape } from '../lib/course';
 import { parentQs } from '../lib/join';
+import { cohort } from '../lib/site';
+
+const month = cohort.start.split(' ')[0];
+
+const facts = [
+  ['First course', cohort.start],
+  ['Length', `${cohort.weeks} weeks, ${shape.lessons} lessons`],
+  ['Where', cohort.place],
+  ['Run with', cohort.with],
+  ['Experience needed', 'None'],
+];
+
+const doors = [
+  ['/join', 'Students', 'No experience needed, and no parts to buy.', `Join the ${month} course`],
+  ['/join#school', 'Schools', 'A free workshop at your school. We bring the instructor and the lesson.', 'Ask for a workshop'],
+  ['/partners', 'Partners', 'Equip a class, host a group, or lend an engineer for an hour.', 'See how it works'],
+];
 
 export default function Home() {
   return (
     <>
-      <section className="hero" id="light">
+      <section className="hero on-navy" id="light">
         <div className="wrap hero-grid">
           <div className="hero-text">
             <h1>Build something the world has never seen.</h1>
             <p className="lead">Hands-on electronics and code for students aged {cohort.ages}, at Impact Hub Duhok. Learn circuits, sensors and Arduino, then invent something of your own.</p>
             <div className="acts">
-              <A href="/join" className="btn">Join the {cohort.start.split(' ')[0]} course</A>
-              <A href="/join#school" className="btn btn-line">Bring us to your school</A>
+              <Link href="/join" className="btn">Join the {month} course</Link>
+              <Link href="/join#school" className="btn btn-line">Bring us to your school</Link>
             </div>
           </div>
           <LoopHero />
         </div>
+        <dl className="wrap hero-facts">
+          {facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
       </section>
 
-      <section className="strip" aria-label="The next course">
-        <dl className="wrap">
-          <div><dt>First course</dt><dd>{cohort.start}</dd></div>
-          <div><dt>How long</dt><dd>{cohort.weeks} weeks</dd></div>
-          <div><dt>Where</dt><dd>{cohort.place}</dd></div>
-          <div><dt>Run with</dt><dd>{cohort.with}</dd></div>
-          <div><dt>Experience needed</dt><dd>None</dd></div>
-        </dl>
+      <section className="section">
+        <div className="wrap halves wide-photo">
+          <Photo name="students-robot" alt="Students gather around Ibrahim as he holds up a small robot car" caption="Ibrahim Hama Ahmed, who started Wonder to Build, at our pilot in Duhok." sizes="(max-width: 899px) 92vw, 700px" />
+          <div className="proof-text">
+            <h2>It started with one day.</h2>
+            <p>About 20 students, three of their teachers and 14 volunteers spent a day on circuits and code at Duhok British International School.</p>
+            <p>That day showed us students want this. It couldn’t show how much they’d learned, because one day is too short. So the next step is {cohort.weeks} weeks, with a quiz at the start and the end.</p>
+            <div className="acts"><Link href="/impact" className="link">What we learned, and what we’ll measure</Link></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section mist" id="course">
+        <div className="wrap">
+          <div className="head">
+            <h2>One board. It grows for ten weeks.</h2>
+            <p className="lead">Nothing gets taken apart between lessons. Every unit adds parts to the same board, until it can light up, notice things and move. Then students use it to help a real person.</p>
+          </div>
+          <CourseBoard />
+          <div className="acts"><Link href="/course" className="btn">See all {shape.lessons} lessons</Link></div>
+        </div>
       </section>
 
       <Street />
 
-      <section className="band" id="try">
+      <section className="section" id="passport">
         <div className="wrap">
           <div className="head">
-            <h2>Sense. Think. Act.</h2>
-            <p className="lead">A sensor measures something. Your code decides what happens next. Try three builds from the course: move the slider, then change the number in the code.</p>
+            <h2>If you can’t explain it, you didn’t build it.</h2>
+            <p className="lead">So explain it. Each right answer earns a stamp, the same five our students collect.</p>
           </div>
-          <Simulator />
-          <p className="fine">A simulation, simplified from Sessions 4 and 6. In class it’s real parts on a real board.</p>
-        </div>
-      </section>
-
-      <section className="band navy path-band">
-        <div className="wrap path-grid">
-          <div className="path-head">
-            <h2>From first light to your own invention.</h2>
-            <p className="lead">First you’ll build lights, alarms and moving parts. Then you’ll use them to help a real person.</p>
-            <A href="/course" className="btn btn-sun">See the whole course</A>
-          </div>
-          <CoursePath />
-        </div>
-      </section>
-
-      <section className="band red joke" id="passport">
-        <div className="wrap">
-          <h2 className="big">If you can’t explain it, you didn’t build it.</h2>
-          <p className="lead">So explain it. Each right answer earns a stamp, the same five our students collect.</p>
           <Passport />
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap pilot">
-          <figure className="pilot-pic">
-            <img src={img('students-robot.jpg')} alt="Students gather around Ibrahim as he holds up a small robot car" width="1024" height="768" loading="lazy" />
-            <figcaption>Ibrahim Hama Ahmed, who started Wonder to Build, at our pilot in Duhok.</figcaption>
-          </figure>
-          <div>
-            <h2>One day wasn’t enough.</h2>
-            <p className="lead">Our pilot was a single day at Duhok British International School. It started something, but a day can’t show how much students learned. So the next step is ten weeks, with a quiz at the start and the end.</p>
-            <dl className="nums">{pilot.map(([n, l]) => <div key={l}><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
-            <A href="/impact" className="link">What we learned, and what we’ll measure next</A>
-          </div>
-        </div>
-      </section>
-
-      <section className="band soft" id="parents">
+      <section className="section mist" id="parents">
         <div className="wrap split">
-          <div>
-            <h2>What parents ask first</h2>
-            <Scene name="join" className="under" alt="A mother and her son are welcomed at the workshop door" />
-          </div>
+          <h2>What parents ask first</h2>
           <div className="faq">
             {parentQs.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
-            <A href="/join#parent" className="btn">Ask us something else</A>
+            <div className="acts"><Link href="/join#parent" className="link">Ask us something else</Link></div>
           </div>
         </div>
       </section>
 
-      <section className="doors">
-        <A href="/join" className="door door-sun"><h2>Students</h2><p>No experience needed, and no parts to buy.</p><span>Join the {cohort.start.split(' ')[0]} course</span></A>
-        <A href="/join#school" className="door door-blue"><h2>Schools</h2><p>A free workshop at your school. We bring the instructor and the lesson.</p><span>Ask for a workshop</span></A>
-        <A href="/partners" className="door door-navy"><h2>Partners</h2><p>Equip a class, host a group, or lend an engineer for an hour.</p><span>See how it works</span></A>
+      <section className="section">
+        <div className="wrap">
+          <ul className="rows ways-in">
+            {doors.map(([to, t, d, go]) => <li key={t}><Link href={to}><h2>{t}</h2><p>{d}</p><span className="link">{go}</span></Link></li>)}
+          </ul>
+        </div>
       </section>
     </>
   );
